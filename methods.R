@@ -103,8 +103,7 @@ diffcoex <- function(cor_mat1, cor_mat2, sft_thr = NA_integer_, minCSize = 10) {
   diag(AdjMatC1) <- 0
   diag(AdjMatC2) <- 0
   
-  simTOMC1C2 <- TOMsimilarity((abs(AdjMatC1-AdjMatC2)/2)^(sft_thr/2))
-  dissTOMC1C2 <- 1 - simTOMC1C2
+  dissTOMC1C2 <- TOMdist((abs(AdjMatC1-AdjMatC2)/2)^(sft_thr/2))
 
   geneTreeC1C2 <- flashClust::flashClust(as.dist(dissTOMC1C2), method = "average")
   dynamicModsHybridC1C2 <- cutreeDynamic(dendro = geneTreeC1C2, 
