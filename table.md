@@ -5,7 +5,6 @@
 | CPM       |      -       | Unsupervised    | Hierarchical   |    -    | [2023](https://pubs.acs.org/doi/10.1021/acs.jpcb.3c00014) | Python       |
 | MEGENA    |      -       | Unsupervised    | Network-based  |    +    | [2015](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1004574) | R            |
 | Slavov    |      -       | Unsupervised    | Hierarchical   |    -    | [2024](https://pubs.acs.org/doi/10.1021/acs.jproteome.4c00277) | R            |
-| DiffCor   |      +       | Unsupervised    | Network-based  |    -    | [2012](https://www.sciencedirect.com/science/article/pii/S0378111912014497) | R            |
 | SOM       |      -       | Unsupervised    | Learning-based |    -    | [2018](https://www.jstatsoft.org/article/view/v087i07) | R            |
 | CoExpress |      +       | Unsupervised    | Hierarchical   |    -    | [2010](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-11-497) | R            |
 | CoGA      |      +       | Supervised      | Network-based  |    +    | [2015](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0135831) | R            |

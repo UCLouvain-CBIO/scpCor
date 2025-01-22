@@ -74,29 +74,6 @@ Method is not available!!!
 
 ## 3) Unsupervised Differential
 
-### [DiffCorr](https://www.sciencedirect.com/science/article/pii/S0378111912014497?via%3Dihub)
-
-Find differentially correlated groups of features (modules)
-by fastgreedy.community(), graph-based clustering:
-https://github.com/afukushima/afukushima.github.io/blob/master/diffcorrbook/section2to3.R
-
-Identify pairwise differential correlations and provide statistical significance.
-
-To test whether the 2 correlation coefficients were significantly different.
-Transform correlation coefficients for each of the 2 conditions, rA and rB,
-into ZA and ZB, respectively.
-
-ZA = (1/2) * log((1 + rA) / (1 - rA))
-ZB = (1/2) * log((1 + rB) / (1 - rB))
-
-Differences between the two correlations can be tested using the following:
-
-Z = (ZA - ZB) / sqrt(1/(nA-3) + 1/(nB-3)), nA and nB represent the sample size.
-
-For each pair of features, they have a Z-score. Z-scores have Gaussian
-distribution under the null hypothesis that the population correlations
-are equal. Then, they calculated the local false-discovery rate (FDR).
-
 ### [CoXpress](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-7-509)
 
 Features are grouped into modules based on their correlations, w/ 
@@ -135,10 +112,11 @@ calculate p-values for each gene set. Available as R-package.
 A network-based method utilizing reference PPIs, differential expression, and
 differential correlation. The aim is to identify condition-specific sub-networks.
 
-The ‘COSINE’ package was removed from the CRAN repository in 2022.
+The 'COSINE' package, obtained from the CRAN archive, was installed locally. 
+However, the package lacks documentation or helper functions to perform analysis.
 
 
-## 5) Other (Semi-supervised, bi-clustering, decomposition)
+## 5) Other (Semi-supervised, bi-clustering, decomposition, learning-based)
 
 ### [QUBIC2](https://academic.oup.com/bioinformatics/article/36/4/1143/5567116)
 
@@ -173,6 +151,22 @@ principal components for ICA or IPCA using random permutations. This function
 assists in choosing between methods and optimizes the number of components 
 for better biological insight. Available as R-package. 
 
+### [ICA](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1002367)
+
+
+
+### [ICAclust](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0181195)
+
+
+
+### [SOM](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-3-36)
+
+
+
+### [DINNSM](https://journals.sagepub.com/doi/full/10.3233/THC-248020)
+
+
+
 ### [KISL](https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2023.1151962/full)
 
 Compute distance correlation between all pairs rather than Pearson. Factor 
@@ -180,6 +174,8 @@ analysis is performed for the supervised approach. It is not clear from the
 paper how they incorporate prior biological knowledge. This is a 
 non-differential approach similar to WGCNA. 
 
-Source codes and related scripts: https://github.com/Mowonhoo/KISL.git. 
-
+Source codes and related scripts: https://github.com/Mowonhoo/KISL.git. However, 
+their implementation is messy, with some functionality written in R, some in 
+Python, and scripts across multiple files. Additionally, some scripts are 
+missing, difficult to use or reproduce.
 
