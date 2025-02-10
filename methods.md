@@ -167,6 +167,22 @@ for better biological insight. Available as R-package.
 
 
 
+### [Spectral](https://www.sciencedirect.com/science/article/pii/S0893608021002227)
+
+
+
+### [Agglomerative][https://ieeexplore.ieee.org/document/9324979]
+
+
+
+### [NMFClustering](https://www.biorxiv.org/content/10.1101/2023.06.16.545370v1)
+
+
+
+### [ICA](https://royalsocietypublishing.org/doi/10.1098/rsta.2011.0534)
+
+
+
 ### [KISL](https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2023.1151962/full)
 
 Compute distance correlation between all pairs rather than Pearson. Factor 
