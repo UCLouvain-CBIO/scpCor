@@ -40,7 +40,7 @@ Kendall correlations.
 
 Finally , results will be valuated using diverse validation strategies, such as 
 published benchmark results, validity indices (e.g., silhouette score), 
-overrepresentation analysis, case studies, and synthetic ground truth data.
+over-representation analysis, case studies, and synthetic ground truth data.
 
 
 ![Picture1](https://github.com/user-attachments/assets/21e608e7-307c-42ec-853b-3ae04ad877d5)

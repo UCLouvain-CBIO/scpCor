@@ -1,6 +1,6 @@
 # Validation/Comparison Approaches for Correlation-based Analysis
 
-## 1) Indices
+## 1) Indices (Not compatible with overlapping modules)
 *Dunn Index (D)*
 
 High intra-cluster similarity and low inter-cluster similarity.
@@ -54,10 +54,14 @@ scores suggesting dissimilar clustering.
 
 (Number of enriched clusters / Number of significant terms) * Sum(−log2(p-value))
 
+ref: https://link.springer.com/article/10.1007/s12539-021-00424-9
+
 *Annotation Ratio (AR)*
 
 Sum of enriched genes ratio in all clusters. 
-E.g. Cluster1 5/10 proteins found to be enriched Cluster2 5/10 --> AR = 1 :)
+E.g. Cluster1 5/10 proteins found to be enriched Cluster2 5/10 --> AR = 1
+
+ref: https://link.springer.com/article/10.1007/s12539-021-00424-9
 
 *Disease Onthology*
 
@@ -65,21 +69,47 @@ Terms associated with cluster proteins and underlying nature of data
 (e.g. Ovarian Cancer dataset). 
 Table of these terms(y axis) vs methods (x-axis), look CorGO for details
 
-*PPI Enrichment*
-
-Look at average node degree upon creating a network from cluster proteins 
-using PPI databases.
-
-*Module Eigen-genes*
-
-Compare performance by examining correlations between module eigengenes (MEs). 
-When an ME from one method's module correlates with an ME from another method's 
-module, can be interpreted as a similarity. We can also consider enriched terms. 
-
 *adjusted biological homogeneity index (ABHI)*
 
 Measures the biological coherence of clusters by evaluating the extent of 
 functional or pathway homogeneity within each cluster. The ABHI score adjusts 
 for cluster size and complexity, with higher values indicating more biologically 
-homogeneous clusters, which suggests functional coherence.
+homogeneous clusters, which suggests functional coherence. It is not suitable 
+for overlapping modules (at least implementation in clValid package!)
+
+## New Approaches
+
+*Protein-Protein Interaction (PPI) Density*
+
+Use STRING/BioGRID/BioPlex to assess the density of protein interactions within 
+modules.
+
+Interpretation: A high score suggests a highly interconnected protein complex 
+or functional unit.
+
+*Shortest Path Connectivity Score*
+
+For each protein pair in a cluster, compute the shortest path in a biological 
+interaction network. The average shortest path across all module members serves 
+as a connectivity score.
+
+Interpretation: Lower values indicate functionally close cluster members.
+
+*Proportion of Clusters with Significant Enrichment*
+
+The percentage of clusters with at least one significant enrichment across 
+multiple annotation databases (KEGG, GO, MSigDB) and total number of unique 
+terms identified.
+
+Interpretation:
+
+Proportion of interpretable modules, extent of annotation coverage.
+- Cluster homogeneity?
+
+*Specificity of Enriched Terms Across Modules*
+
+Assess whether enriched terms are unique to a single cluster.
+
+Interpretation: A high score indicates distinct biological functions for each 
+module. 1/# of modules sharing the same enriched term.
 
