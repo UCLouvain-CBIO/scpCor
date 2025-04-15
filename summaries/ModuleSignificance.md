@@ -10,7 +10,7 @@ is: "How do we determine which modules are biologically meaningful/interesting?"
 The answer to this question is crucial not only for identifying interesting 
 modules but also for enabling comparisons across different methods.
 
-Existing Approaches
+Validation Strategies
 1) Internal Metrics
 (e.g., Silhouette Coefficient, Davies–Bouldin Index)
 These metrics assess the quality of the module set based on the dataset alone.
@@ -23,18 +23,7 @@ High internal scores may arise from non-biological reasons, such as batch
 effects, data sparsity, or confounding variables, rather than reflecting
 biological relationships.
 
-2) Synthetic Datasets
-Simulated datasets are artificially generated to resemble biological data with
-predefined module structures. Methods are then tested on these datasets to
-evaluate how well they recover the expected modules. The goal here is not to
-validate modules but to compare the performance of different methods under
-controlled settings. 
-Simulations are useful for benchmarking and testing for 
-robustness, but they are not suitable for real-world validation. Artificially 
-mimicked module structures may not be observed in the real world. Thus, 
-conclusions drawn from simulation studies become limited.
-
-3) External Metrics
+2) External Metrics
 (e.g., Biological Homogeneity Index, KEGG Pathway Enrichment Score)
 These metrics evaluate the biological validity of the set of modules by comparing
 them to known biological annotations. For example, the Biological Homogeneity
@@ -57,6 +46,7 @@ yield different but still biologically relevant modules. Relying solely on one
 method or parameter combination may result in the loss of other potentially 
 valuable modules.
 
+3) Network-Based Validation
 Another strategy involves using protein-protein interaction (PPI) networks to 
 evaluate modules. In this approach, proteins from each module are mapped onto 
 a known interaction network. If the proteins form a tightly connected 
@@ -66,4 +56,15 @@ modules with similar properties. This helps control for network structure and
 avoid false positives. Unlike other approaches, network-based validation can be 
 applied to individual modules, making it useful for filtering biologically 
 relevant ones from artifacts.
+
+4) Simulated Datasets
+Simulated datasets are artificially generated to resemble biological data with
+predefined module structures. Methods are then tested on these datasets to
+evaluate how well they recover the expected modules. The goal here is not to
+validate modules but to compare the performance of different methods under
+controlled settings. 
+Simulations are useful for benchmarking and testing for 
+robustness, but they are not suitable for real-world validation. Artificially 
+mimicked module structures may not be observed in the real world. Thus, 
+conclusions drawn from simulation studies become limited.
 
