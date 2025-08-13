@@ -27,10 +27,9 @@ detection.
 
 First, we demonstrated that different pre-processing strategies, module 
 detection methods, and parameter settings can lead to different protein modules 
-and, consequently, variation in biological interpretations. Second, we explored 
+and, consequently, variation in biological interpretations. Then, we explored 
 ways to evaluate different module sets by considering internal/external metrics 
-and their limitations. Finally, we introduced new approaches for more reliable 
-assessment of individual protein modules.
+and their limitations. 
 
 # METHODS
 **Datasets**
@@ -54,11 +53,12 @@ sample-wise KNN (minimal imputation).
 **Module Detection**
 Methods
 We applied a variety of module detection methods to capture a spectrum of 
-strategies. These included Hierarchical Clustering[ref], Weighted Gene 
-Co-expression Network Analysis (WGCNA)[ref], Self-Organizing Maps (SOM)[ref], 
-and Slavov's Differential Correlation Analysis[ref]. Together, these methods 
-cover unsupervised clustering, network- and learning-based techniques, as well 
-as differential correlation.
+strategies. These included Hierarchical Clustering[ref], Slavov's Differential 
+Correlation Analysis[ref], Weighted Gene Co-expression Network Analysis 
+(WGCNA)[ref], Differential Coexpression (DiffCoEx)[ref], Self-Organizing Maps 
+(SOM)[ref], and Independent Component Analysis-based clustering (ICAclust)[ref]. 
+Together, these methods cover unsupervised clustering, decomposition-, network- 
+and learning-based techniques, as well as differential correlation.
 
 Parameters
 To assess the impact of parameter choices on module detection and the robustness 
@@ -66,13 +66,14 @@ of biological interpretation, we conducted a grid search. Minimum module size
 (applied across all methods) values ranged from 5 to 50 in increments of 5. 
 Grid dimension (specific to SOM) tested configurations included (6,6), (7,7), 
 and (8,8). Network type (specific to WGCNA) evaluated both signed and unsigned 
-network constructions.
+network constructions. For ICAclust, variance thresholds of 0.5, 0.6, 0.7, and 
+0.8 were assessed.
 
 Design
-The two datasets with 2 different cell types, two pre-processing versions, four 
+The two datasets with 2 different cell types, two pre-processing versions, six 
 module detection methods, and multiple parameter settings, we conducted a 
 comprehensive analysis of module identification. All possible module sets were 
-560 (2 × 2 × 2 x (10 + 10 + 20 + 30)) (Abstract Figure)
+960 (2 × 2 × 2 x (10 + 10 + 10 + 20 + 30 + 40)) (Abstract Figure)
 
 **Overlap Analysis of Module Sets**
 We calculated Jaccard Index (JI) to measure overlap for identified module sets. 
@@ -127,7 +128,7 @@ consistency within modules.
 
 # RESULTS
 ## 1) Overlap of Module Proteins & Interpretations
-Out of a possible 560 module sets, we obtained 520, as certain combinations of 
+Out of a possible 960 module sets, we obtained 920, as certain combinations of 
 module detection methods and parameter settings did not yield any modules. To 
 assess variability in module sets, we focused on three main sources: 
 (i) different pre-processing strategies, (ii) different module detection 
@@ -191,8 +192,8 @@ detection methods, respectively.
 
 To assess the quality of the identified module sets, we computed Z-scores for 
 both the Biological Homogeneity Index (BHI) and the Davies-Bouldin Index (DBI) 
-across all 520 real module sets and their 200 matched random counterparts 
-(FigS2.1). These Z-scores quantify how much better the real modules perform 
+across all 920 real module sets and their 200 matched random counterparts 
+(FigS2.1). These Z-scores quantify how much better the real module sets perform 
 relative to random expectation. The results were visualized using box plots, 
 where each box represents the distribution of Z-scores for a specific module 
 detection method across its parameter settings under fixed pre-processing 
@@ -200,7 +201,7 @@ conditions.
 
 Based on BHI, SOM generally performs better than other methods, indicating 
 higher biological coherence in its detected modules (FigS2.2). In Leduc melanoma 
-and Specht monocyte datasets, WGCNA outperforms SOM.
+and Specht monocyte datasets, WGCNA outperforms SOM. 
 
 When we consider DBI, SOM still performs well across methods, but Slavov's 
 method shows the best performance when applied to scplainer-processed data. In 
@@ -225,7 +226,11 @@ to correlation changes may align well with scplainer's correction approach,
 which preserves subtle variance across cells. However, methods like SOM showed 
 poor DBI performance under scplainer. These methods may be more vulnerable to 
 sparsity or noise that scplainer does not smooth, resulting in less compact 
-clusters even if their biological relevance (BHI) remains high.
+clusters even if their biological relevance (BHI) remains high. WGCNA and 
+DiffCoEx, however, failed to produce biologically relevant module sets for most 
+parameter configurations, often yielding only a few modules with a large number 
+of proteins. These network-based methods may therefore be poorly suited for 
+single-cell proteomics datasets.
 
 These findings underscore an important trade-off: biological coherence (BHI) 
 and clustering quality (DBI) do not always align. A method may produce 
@@ -233,7 +238,23 @@ biologically meaningful modules (high BHI) that are poorly clustered (high DBI).
 Conversely, a method like hierarchical clustering under ComBat may yield 
 well-clustered modules (low DBI) that are less biologically coherent (lower BHI). 
 
-## 3) Individual Module Evaluation (Still working on this part!)
+# 3) DISCUSSION
+
+Z-scores calculated from internal and external metrics has important limitations 
+when comparing across different module sets because each z-score is standardized 
+within its own null distribution, comparing Z-scores across different module 
+sets (e.g., produced by different methods) can be misleading. One module set may 
+score better because its corresponding random sets had lower baseline 
+performance, not because it is biologically superior. Another limitation of 
+these metrics are they are not applicable to module sets with overlapping 
+modules. Finally, none of the internal and external approaches evaluate modules 
+individually, but they evaluate the set of modules whether the given set is 
+maximizing the score or not. There is a possibility that different parameter 
+combinations or methods could yield different but still biologically relevant 
+modules. Relying solely on one method or parameter combination may lead us to 
+ignore a few truly interesting modules among many. 
+
+## Individual Module Evaluation (Still working on this part!)
 A common step after detecting protein modules is to perform ORA for every 
 module to interpret their biological meaning. However, we observed that some 
 modules were deemed biologically meaningful even when derived from randomly 
@@ -263,20 +284,4 @@ network. If the proteins form a tightly connected sub-network, this suggests the
 module may reflect real biological relationships. To assess significance, the 
 observed connectivity is compared to that of random modules with similar 
 topological properties such as degree distributions.
-
-# 4) DISCUSSION
-
-Z-scores calculated from internal and external metrics has important limitations 
-when comparing across different module sets because each z-score is standardized 
-within its own null distribution, comparing Z-scores across different module 
-sets (e.g., produced by different methods) can be misleading. One module set may 
-score better because its corresponding random sets had lower baseline 
-performance, not because it is biologically superior. Another limitation of 
-these metrics are they are not applicable to module sets with overlapping 
-modules. Finally, none of the internal and external approaches evaluate modules 
-individually, but they evaluate the set of modules whether the given set is 
-maximizing the score or not. There is a possibility that different parameter 
-combinations or methods could yield different but still biologically relevant 
-modules. Relying solely on one method or parameter combination may lead us to 
-ignore a few truly interesting modules among many. 
 
