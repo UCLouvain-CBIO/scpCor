@@ -3,4 +3,6 @@
 .RData
 .Ruserdata
 *.Rproj
+.Rbuildignore
 archive
+data
