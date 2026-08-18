@@ -80,51 +80,51 @@ for (data_name in c("shared", data_names)) {
   if (data_name == "shared") title <- "a) Shared Annotations"
   if (startsWith(data_name, "derks2021")) {
     if (endsWith(data_name, "mela")) {
-      title <- "b) Derks et. al., 2021, Melanoma"
+      title <- "b) Derks et. al., (2021), Melanoma"
     } else {
-      title <- "c) Derks et. al., 2021, U937"
+      title <- "c) Derks et. al., (2021), U937"
     }
   }
   if (startsWith(data_name, "khan2023")) {
     if (endsWith(data_name, "day0")) {
-      title <- "d) Khan et. al., 2023, Control"
+      title <- "d) Khan et. al., (2023), Control"
     } else {
-      title <- "e) Khan et. al., 2023, TGFB"
+      title <- "e) Khan et. al., (2023), TGFB"
     }
   }
   if (startsWith(data_name, "krull2024")) {
     if (endsWith(data_name, "control")) {
-      title <- "f) Krull et. al., 2024, Control"
+      title <- "f) Krull et. al., (2024), Control"
     } else {
-      title <- "g) Krull et. al., 2024, IFNy"
+      title <- "g) Krull et. al., (2024), IFNy"
     }
   }
   if (startsWith(data_name, "leduc2022")) {
     if (endsWith(data_name, "mela")) {
-      title <- "h) Leduc et. al., 2022, Melanoma"
+      title <- "h) Leduc et. al., (2022), Melanoma"
     } else {
-      title <- "k) Leduc et. al., 2022, Monocyte"
+      title <- "k) Leduc et. al., (2022), Monocyte"
     }
   }
   if (startsWith(data_name, "schoof2021")) {
     if (endsWith(data_name, "cdPos")) {
-      title <- "l) Schoof et. al., 2021, CD38 +"
+      title <- "l) Schoof et. al., (2021), CD38 +"
     } else {
-      title <- "m) Schoof et. al., 2021, LSC"
+      title <- "m) Schoof et. al., (2021), LSC"
     }
   }
   if (startsWith(data_name, "specht2021")) {
     if (endsWith(data_name, "mono")) {
-      title <- "n) Specht et. al., 2021, Monocyte"
+      title <- "s) Specht et. al., (2021), Monocyte"
     } else {
-      title <- "p) Specht et. al., 2021, Macrophage"
+      title <- "r) Specht et. al., (2021), Macrophage"
     }
   }
   if (startsWith(data_name, "woo2022")) {
     if (endsWith(data_name, "control")) {
-      title <- "r) Woo et. al., 2022, Control"
+      title <- "n) Woo et. al., (2022), Control"
     } else {
-      title <- "s) Woo et. al., 2022, LPS"
+      title <- "p) Woo et. al., (2022), LPS"
     }
   }
   p <- ggplot(df, aes(x = Frequency, y = Term)) +
@@ -151,11 +151,11 @@ combined_plot <- wrap_plots(plot_list, ncol = 3) +
 
 # Save the combined plot
 ggsave(
-  filename = "figures/Fig4.jpeg",
+  filename = "figures/Figure5.jpeg",
   plot = combined_plot,
   width = 5300, height = 4000, units = "px")
 # ggsave(
-#   filename = "figures/Fig4.svg",
+#   filename = "figures/Figure5.svg",
 #   plot = combined_plot,
 #   width = 5300, height = 4000, units = "px")
 

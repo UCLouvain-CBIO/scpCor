@@ -103,13 +103,13 @@ make_enrich_plot <- function(id, show_title = TRUE) {
     tibble()
   }
   l <- all_results[id, ]
-  l$dataset <- sub("derks2021", "Derks et. al., 2021", l$dataset)
-  l$dataset <- sub("khan2023", "Khan et. al., 2023", l$dataset)
-  l$dataset <- sub("krull2024", "Krull et. al., 2024", l$dataset)
-  l$dataset <- sub("leduc2022", "Leduc et. al., 2022", l$dataset)
-  l$dataset <- sub("schoof2021", "Schoof et. al., 2021", l$dataset)
-  l$dataset <- sub("specht2021", "Specht et. al., 2021", l$dataset)
-  l$dataset <- sub("woo2022", "Woo et. al., 2022", l$dataset)
+  l$dataset <- sub("derks2021", "Derks et. al., (2021)", l$dataset)
+  l$dataset <- sub("khan2023", "Khan et. al., (2023)", l$dataset)
+  l$dataset <- sub("krull2024", "Krull et. al., (2024)", l$dataset)
+  l$dataset <- sub("leduc2022", "Leduc et. al., (2022)", l$dataset)
+  l$dataset <- sub("schoof2021", "Schoof et. al., (2021)", l$dataset)
+  l$dataset <- sub("specht2021", "Specht et. al., (2021)", l$dataset)
+  l$dataset <- sub("woo2022", "Woo et. al., (2022)", l$dataset)
 
   best_by <- l$metric
   data_label <- paste(c(l$dataset, l$cell_type), collapse = ", ")

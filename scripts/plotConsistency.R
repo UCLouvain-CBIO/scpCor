@@ -14,13 +14,13 @@ all_results <- readRDS("data/consistency_kegg.rds") |>
   ungroup()
 
 ## Rename dataset names
-all_results$data <- sub("derks2021.rds", "Derks et. al., 2021", all_results$data)
-all_results$data <- sub("khan2023.rds", "Khan et. al., 2023", all_results$data)
-all_results$data <- sub("krull2024.rds", "Krull et. al., 2024", all_results$data)
-all_results$data <- sub("leduc2022.rds", "Leduc et. al., 2022", all_results$data)
-all_results$data <- sub("schoof2021.rds", "Schoof et. al., 2021", all_results$data)
-all_results$data <- sub("specht2021.rds", "Specht et. al., 2021", all_results$data)
-all_results$data <- sub("woo2022.rds", "Woo et. al., 2022", all_results$data)
+all_results$data <- sub("derks2021.rds", "Derks et. al., (2021)", all_results$data)
+all_results$data <- sub("khan2023.rds", "Khan et. al., (2023)", all_results$data)
+all_results$data <- sub("krull2024.rds", "Krull et. al., (2024)", all_results$data)
+all_results$data <- sub("leduc2022.rds", "Leduc et. al., (2022)", all_results$data)
+all_results$data <- sub("schoof2021.rds", "Schoof et. al., (2021)", all_results$data)
+all_results$data <- sub("specht2021.rds", "Specht et. al., (2021)", all_results$data)
+all_results$data <- sub("woo2022.rds", "Woo et. al., (2022)", all_results$data)
 
 ## Rename cell type names
 all_results$cell_type <- sub("mono", "Monocyte", all_results$cell_type)
@@ -74,18 +74,22 @@ combined_plot <- (p1 + p2) +
     plot.margin = margin(t = 25, r = 5, b = 5, l = 5)
   )
 # ggsave(
-#   filename = "figures/Fig1.svg",
+#   filename = "figures/Figure1.svg",
 #   plot = combined_plot,
 #   width = 3300, height = 1500, units = "px")
 ggsave(
-  filename = "figures/Fig1.jpeg",
+  filename = "figures/Figure2.jpeg",
   plot = combined_plot,
   width = 3300, height = 1500, units = "px")
 
-## Figure 2
+## Figure 3
 ## medianJI vs annotationJI
+library("ggpointdensity")
+library("viridis")
 p <- ggplot(all_results, aes(x = annotJI, y = medianJI)) +
-  geom_point(size = 0.5, alpha = 0.5, color = "grey70") +
+  geom_pointdensity(size = 0.5) +
+  scale_color_viridis_c(name = "Density", trans = "log10") +
+  guides(color = "none") +
   geom_smooth(method = "loess", color = "red", se = FALSE) +
   # Use aes() to specify the label
   stat_cor(
@@ -105,11 +109,11 @@ p <- ggplot(all_results, aes(x = annotJI, y = medianJI)) +
     title = "Relationship between Annotation and Module JI"
   )
 # ggsave(
-#   filename = "figures/Fig2.svg",
+#   filename = "figures/Figure3.svg",
 #   plot = p,
 #   width = 2000, height = 1500, units = "px")
 ggsave(
-  filename = "figures/Fig2.jpeg",
+  filename = "figures/Figure3.jpeg",
   plot = p,
   width = 2000, height = 1500, units = "px")
 

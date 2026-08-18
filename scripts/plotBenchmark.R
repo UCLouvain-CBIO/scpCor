@@ -91,10 +91,19 @@ for (i in seq(1, 4)) {
     }
 
     my_plot <- function(data, scoring, tit = TRUE) {
+      data_label <- switch(data_name,
+                           derks2021 = "Derks et. al., (2021)",
+                           khan2023 = "Khan et. al., (2023)",
+                           krull2024 = "Krull et. al., (2024)",
+                           leduc2022 = "Leduc et. al., (2022)",
+                           schoof2021 = "Schoof et. al., (2021)",
+                           specht2021 = "Specht et. al., (2021)",
+                           woo2022 = "Woo et. al., (2022)")
+
       if (tit) {
         title <- paste("Module Set BHI Scores with", annot)
         subtitle <- paste0("Adjusted Empirical p-values <= 0.05\n",
-                           "Data: ", data_name)
+                           "Data: ", data_label)
         y_label <- "Module Detection Method"
         legend <- "none"
       } else {
@@ -241,12 +250,12 @@ for (i in seq(1, 4)) {
       legend.position = "none"
     )
 
-  # ggsave(
-  #   filename = paste0("figures/Fig3_", c("a", "b", "c", "d")[i], ".svg"),
-  #   plot = p,
-  #   width = 900, height = 400, units = "px")
   ggsave(
-    filename = paste0("figures/Fig3", c("a", "b", "c", "d")[i], ".jpeg"),
+    filename = paste0("figures/Figure4", c("a", "b", "c", "d")[i], ".svg"),
+    plot = p,
+    width = 900, height = 400, units = "px")
+  ggsave(
+    filename = paste0("figures/Figure4", c("a", "b", "c", "d")[i], ".jpeg"),
     plot = p,
     width = 900, height = 400, units = "px")
 }
