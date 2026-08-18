@@ -1,12 +1,8 @@
----
-output: html_document
-editor_options: 
-  chunk_output_type: console
----
 
-## Packages
+#!/usr/bin/env Rscript
 
-```{r}
+# Packages
+
 library("roxygen2")
 roxygenise()
 library("scp")
@@ -15,12 +11,10 @@ library("mclust")
 library("tidyverse")
 library("ggplot2")
 library("ggpubr")
-```
 
-## Helper Functions
+# Helper Functions
 
-```{r}
-## Calculates correlation difference between overall correlation and within 
+## Calculates correlation difference between overall correlation and within
 ## batch correlations for a pair of proteins
 calc_con <- function(p1, p2, assay_data, batch_data, method = "pearson") {
   if (p1 == p2) return(NA)
@@ -34,7 +28,7 @@ calc_con <- function(p1, p2, assay_data, batch_data, method = "pearson") {
   for (b in unique(batch_data)) {
     n <- sum(!is.na(x[batch_data == b]) & !is.na(y[batch_data == b]))
     if (n > 3) {
-      batch_cor <- cor(x[batch_data == b], y[batch_data == b], 
+      batch_cor <- cor(x[batch_data == b], y[batch_data == b],
                        method = method, use = "pairwise.complete.obs")
       diff <- diff + n*abs(batch_cor - combined_cor)
       N <- N + n
@@ -45,8 +39,8 @@ calc_con <- function(p1, p2, assay_data, batch_data, method = "pearson") {
   return(diff/N)
 }
 
-## Checks whether two proteins jointly seperate sample along the same lines 
-## as a known batch variable. Batch effect detection metric for a pair of 
+## Checks whether two proteins jointly seperate sample along the same lines
+## as a known batch variable. Batch effect detection metric for a pair of
 ## proteins
 calc_split <- function(p1, p2, assay_data, batch_data) {
   if (p1 == p2) return(NA)
@@ -63,27 +57,24 @@ calc_split <- function(p1, p2, assay_data, batch_data) {
 }
 
 ## Custom scatter plot that plots also correlation coefficients on plot.
-scatter_plot <- function(x, y, bc, names = NULL) {
+scatter_plot <- function(x, y, bc, names = NULL, position = "none") {
   plot_df <- DataFrame(x = x, y = y, Batch = bc)
   plot_df <- plot_df[!(is.na(plot_df$x) | is.na(plot_df$y)), ]
-  g1 <- ggplot(plot_df, 
-               aes(x = x, y = y, colour = Batch)) + 
-    geom_point() + 
-    geom_smooth(method = "lm", se = FALSE, color = "black") + 
+  g1 <- ggplot(plot_df,
+               aes(x = x, y = y, colour = Batch)) +
+    geom_point() +
+    geom_smooth(method = "lm", se = FALSE, color = "black") +
     geom_smooth(method = "lm", se = FALSE, aes(group = Batch), linetype = "dashed") +
-    stat_cor(aes(color = Batch, label = after_stat(r.label)), method = "pearson", 
+    stat_cor(aes(color = Batch, label = after_stat(r.label)), method = "pearson",
              label.x.npc = "left", show.legend = FALSE, size = 3) +
     stat_cor(aes(label = after_stat(r.label)), method = "pearson", color = "black",
              label.x.npc = "center", show.legend = FALSE, size = 3.5) +
-    labs(x = names[1],y = names[2], title = names[3])+ 
-  theme_bw()
+    labs(x = names[1],y = names[2], title = names[3])+
+  theme(legend.position = position)
   g1
 }
-```
 
-## Load Data
-
-```{r}
+# Load Data
 ## scplainer batch corrected data
 dataDir <- "~/scpCor/data/scplainer/"
 prot_br <- readRDS(paste0(dataDir, "specht2021_corrected.rds"))
@@ -100,11 +91,8 @@ prot_unc <- getWithColData(scp, "proteins_processed")
 
 prot_br <- prot_br[, prot_br$SampleType == "Macrophage"]
 prot_unc <- prot_unc[, prot_unc$SampleType == "Macrophage"]
-```
 
-## All pairwise correlations
-
-```{r}
+# All pairwise correlations
 ## Keep only shared proteins and cells
 shared_prots <- intersect(rownames(prot_br), rownames(prot_unc))
 shared_cells <- intersect(colnames(prot_br), colnames(prot_unc))
@@ -121,18 +109,18 @@ cor_br <- cor(t(assay(prot_br)), method = "pearson",
               use = "pairwise.complete.obs")
 n_br <- crossprod(!is.na(t(assay(prot_br))))
 
-cor_unc <- cor(t(assay(prot_unc)), method = "pearson", 
+cor_unc <- cor(t(assay(prot_unc)), method = "pearson",
                use = "pairwise.complete.obs")
 n_unc <- crossprod(!is.na(t(assay(prot_unc))))
 
-## Calculate metrics to determine pairs of proteins that are correlated due to 
+## Calculate metrics to determine pairs of proteins that are correlated due to
 ## batch effects.
 # ind <- which(upper.tri(cor_br - cor_unc) , arr.ind = TRUE )
 # long <- data.frame(Var1 = colnames(cor_br - cor_unc)[ind[, 2]] ,
 #                Var2 = rownames(cor_br - cor_unc)[ind[, 1]] ,
 #                cor_br = cor_br[ind],
-#                cor_unc = cor_unc[ind], 
-#                n_br = n_br[ind], 
+#                cor_unc = cor_unc[ind],
+#                n_br = n_br[ind],
 #                n_unc = n_unc[ind])
 # ## Calculate the Simpson's Paradox
 # metrics <- long |>
@@ -147,8 +135,8 @@ complete_metrics <- na.omit(metrics)
 
 ## Pairs that are most affected by Simpsons Paradox
 ind <- which(complete_metrics$ARI_unc >= 0.8 &
-               complete_metrics$CON_unc >= 0.8 & 
-               complete_metrics$n_unc > 20 & 
+               complete_metrics$CON_unc >= 0.8 &
+               complete_metrics$n_unc > 20 &
                complete_metrics$n_br > 20, arr.ind = TRUE)
 top_hits <- complete_metrics[ind, ]
 dim(top_hits)
@@ -157,21 +145,26 @@ pair <- 9 ## A Pair with 3 batches, (most include only 2)
 x_unc <- assay_unc[top_hits$Var1[pair], ]
 y_unc <- assay_unc[top_hits$Var2[pair], ]
 p1 <- scatter_plot(x_unc, y_unc, batch,
-                   names = c(top_hits$Var1[pair], top_hits$Var2[pair], 
-                             "Uncorrected"))
+                   names = c(top_hits$Var1[pair], top_hits$Var2[pair],
+                             "uncorrected"))
 
 x_br <- assay_br[top_hits$Var1[pair], ]
 y_br <- assay_br[top_hits$Var2[pair], ]
 p2 <- scatter_plot(x_br, y_br, batch,
                    names = c(top_hits$Var1[pair], top_hits$Var2[pair],
-                             "scplainer corrected"))
+                             "scplainer corrected"),
+                   position = "right")
 
+ggsave(
+  filename = "figures/BE_pairwise.jpeg",
+  plot = p1 + p2,
+  width = 2000, height = 1200, units = "px")
+# ggsave(
+#   filename = "figures/BE_pairwise.svg",
+#   plot = p1 + p2,
+#   width = 2000, height = 1200, units = "px")
 
-```
-
-## Technical correlations end up in modules.
-
-```{r}
+# Technical correlations end up in modules.
 ## Detect Protein Modules
 mod_br <- hierarchical(compCor(assay(prot_br), pNA = 0.75), minCSize = 10)
 mod_unc <- hierarchical(compCor(assay(prot_unc), pNA = 0.765), minCSize = 10)
@@ -187,18 +180,27 @@ corrected_cor <- cor_br[plot_prot, plot_prot]
 tech_cor[upper.tri(tech_cor)] <- corrected_cor[upper.tri(corrected_cor)]
 diag(tech_cor) <- NA
 
-## Plot heatmap of correlations --> upper triangle scplainer corrected, lower 
-## triangle uncorrected. 
+## Plot heatmap of correlations --> upper triangle scplainer corrected, lower
+## triangle uncorrected.
 plot_df <- as.data.frame(as.table(tech_cor))
 colnames(plot_df) <- c("Prot1", "Prot2", "Cor")
 
-ggplot(plot_df, aes(x = Prot1, y = Prot2, fill = Cor)) + 
+g <- ggplot(plot_df, aes(x = Prot1, y = Prot2, fill = Cor)) +
   geom_tile(color = "white") +
-  scale_fill_gradient2(low = "#2166AC", mid = "white", high = "#B2182B", 
-                       name = "Pearson Cor.") + 
+  scale_fill_gradient2(low = "#2166AC", mid = "white", high = "#B2182B",
+                       name = "Pearson Cor.") +
   labs(title = "Upper Triangle corrected | Lower Triangle Uncorrected") +
-  theme_minimal() + 
+  theme_minimal() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1),
         axis.title = element_blank())
-```
+
+ggsave(
+  filename = "figures/BE_module.jpeg",
+  plot = g,
+  width = 2000, height = 1800, units = "px")
+# ggsave(
+#   filename = "figures/BE_module.svg",
+#   plot = g,
+#   width = 2000, height = 1800, units = "px")
+
 
