@@ -139,12 +139,19 @@ terms. Results are saved to `data/consistency_kegg.rds`.
 ### Step 7 - Generate figures
 
 ```r
-"scripts/calculateConsistency.R" ## Prepare Fig 1 & 2 data for plotting.
-"scripts/plotConsistency.R" # Consistency of module sets (Figure 1 & 2)
-"scripts/plotBenchmark.R" # Summary of best-performing modules (Figure 3)
-"scripts/calculateBenchmark.R" ## Prepare Fig 4 & 5 data for plotting.
-"scripts/plotTopMod.R" # Shared/Unique enrichments of best modules (Figure 4)
-"scripts/plotMissing.R" # Missingness in module and non-module proteins (Figure 5)
+## Calculate and save Jaccard Index between module sets (data for Figure 2 & 3)
+"scripts/calculateConsistency.R" 
+"scripts/plotConsistency.R" # Consistency of module sets (plot Figure 2 & 3)
+
+## Rank detected module sets by BHI and z-scores (data for Fig 4 & 5)
+"scripts/calculateBenchmark.R" 
+"scripts/plotBenchmark.R" # Plot summary of best-performing modules (Figure 4)
+"scripts/plotTopMod.R" # Shared/Unique enrichments of best modules (Figure 5)
+
+## Plot number of overlapping observations in module and non-module proteins 
+"scripts/plotMissing.R" # Plot Figure 6
+
+## Supplemetary Figures
 "scripts/plotTopModEnrich.R" # Enrichment results of best modules (supp. figs)
 "scripts/plotPCA.R" # PCA plots per dataset x preprocessing (supp. figs)
 ```
