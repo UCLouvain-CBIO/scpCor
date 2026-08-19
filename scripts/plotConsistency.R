@@ -38,11 +38,12 @@ p1 <- ggplot(all_results, aes(x = Change, y = medianJI, color = Change)) +
     outlier.alpha = 0.2,
     position = position_dodge(width = 0.8)
   ) +
-  facet_wrap(~ data, scales = "free_y") +
+  facet_wrap(~ data + cell_type, scales = "free_y") +
   theme_bw() +
   theme(
     axis.text.x = element_blank(),
-    legend.position = "none"
+    legend.position = "none",
+    strip.text = element_text(size = 7, margin = margin(1, 1, 1, 1))
   ) +
   labs(
     x = "",
@@ -56,10 +57,11 @@ p2 <- ggplot(all_results, aes(x = Change, y = annotJI, color = Change)) +
     outlier.alpha = 0.2,
     position = position_dodge(width = 0.8)
   ) +
-  facet_wrap(~ data, scales = "free_y") +
+  facet_wrap(~ data + cell_type, scales = "free_y") +
   theme_bw() +
   theme(
-    axis.text.x = element_blank()
+    axis.text.x = element_blank(),
+    strip.text = element_text(size = 7, margin = margin(1, 1, 1, 1))
   ) +
   labs(
     x = "",
@@ -74,13 +76,13 @@ combined_plot <- (p1 + p2) +
     plot.margin = margin(t = 25, r = 5, b = 5, l = 5)
   )
 # ggsave(
-#   filename = "figures/Figure1.svg",
+#   filename = "figures/Figure2.svg",
 #   plot = combined_plot,
-#   width = 3300, height = 1500, units = "px")
+#   width = 3800, height = 2200, units = "px")
 ggsave(
   filename = "figures/Figure2.jpeg",
   plot = combined_plot,
-  width = 3300, height = 1500, units = "px")
+  width = 3800, height = 2200, units = "px")
 
 ## Figure 3
 ## medianJI vs annotationJI
