@@ -34,11 +34,11 @@ step.
 - scplainer pre-processing scripts are in `scripts/make-data/scplainer/` 
 - omicsGMF pre-processing scripts are in `scripts/make-data/omicsGMF/` 
 - To combine all pre-processing strategies and calculate correlation matrices, 
-run `scripts/make-data/prepare_<data_name>.R` scripts.
+run scripts `scripts/make-data/prepare_<data_name>.R`.
 
 Output files for the `prepare_<data_name>.R` scripts are in the `data/input/` 
-folder. These output objects contain list of differently pre-processed data 
-together with calculated correlation matrices.
+folder. These objects contain list of differently pre-processed data together 
+with calculated correlation matrices.
 
 ### Detect Protein Modules
 
@@ -86,4 +86,6 @@ To plot:
 `scripts/make-plot/plotPCA.R` to plot supplementary figures 1.1-1.7
 
 `scripts/make-plot/plotTopModEnrich.R` to plot supplementary figures 4.1-4.56
+
+`scripts/make-plot/plotBatchEffects.R` to plot supplementary figures 5.1-5.3
 
