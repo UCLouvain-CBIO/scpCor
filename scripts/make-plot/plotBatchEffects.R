@@ -172,21 +172,21 @@ p4 <- scatter_plot(x_br, y_br, batch,
                              "scplainer corrected"),
                    position = "right")
 
+ggsave(
+  filename = "figures/supp_fig_5_1.jpeg",
+  plot = p1 + p2,
+  width = 3000, height = 1200, units = "px")
 # ggsave(
-#   filename = "figures/BE_pairwise_tp.jpeg",
-#   plot = p1 + p2,
-#   width = 3000, height = 1200, units = "px")
-# ggsave(
-#   filename = "figures/BE_pairwise_tp.svg",
+#   filename = "figures/supp_fig_5_1.svg",
 #   plot = p1 + p2,
 #   width = 3000, height = 1200, units = "px")
 
+ggsave(
+  filename = "figures/supp_fig_5_2.jpeg",
+  plot = p3 + p4,
+  width = 3000, height = 1200, units = "px")
 # ggsave(
-#   filename = "figures/BE_pairwise_fp.jpeg",
-#   plot = p3 + p4,
-#   width = 3000, height = 1200, units = "px")
-# ggsave(
-#   filename = "figures/BE_pairwise_fp.svg",
+#   filename = "figures/supp_fig_5_2.svg",
 #   plot = p3 + p4,
 #   width = 3000, height = 1200, units = "px")
 
@@ -221,11 +221,11 @@ g <- ggplot(plot_df, aes(x = Prot1, y = Prot2, fill = Cor)) +
         axis.title = element_blank())
 
 ggsave(
-  filename = "figures/BE_module.jpeg",
+  filename = "figures/supp_fig_5_3.jpeg",
   plot = g,
   width = 2000, height = 1800, units = "px")
 # ggsave(
-#   filename = "figures/BE_module.svg",
+#   filename = "figures/supp_fig_5_3.svg",
 #   plot = g,
 #   width = 2000, height = 1800, units = "px")
 

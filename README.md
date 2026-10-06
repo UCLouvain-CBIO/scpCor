@@ -18,10 +18,10 @@ scripts.
 install.packages("BiocManager")
 pkgs = c("roxygen2", "QFeatures", "scp", "scpdata", 
     "ggplot2", "ggpubr", "grid", "rsvg", "scater", "pathcwork", "RColorBrewer", 
-    "tidyverse", "purr", "reshape2", "tibble", "BiocParallel", "parallel", 
-    "sgdGMF", "fullRankMatrix", "omicsGMF", "DelayedArray", "DOSE", "affy", 
-    "impute", "dynamicTreeCut", "fastICA", "flashClust", "FlowSOM", "ica", 
-    "kohonen", "pcaMethods", "WGCNA")
+    "tidyverse", "purr", "reshape2", "tibble", "Hmisc", "BiocParallel", 
+    "parallel", "sgdGMF", "fullRankMatrix", "omicsGMF", "DelayedArray", "DOSE", 
+    "affy", "impute", "dynamicTreeCut", "fastICA", "flashClust", "FlowSOM", 
+    "ica", "kohonen", "pcaMethods", "WGCNA")
 BiocManager::install(pkgs)
 ```
 
@@ -29,7 +29,7 @@ BiocManager::install(pkgs)
 listed below already pre-computed, so it can be directly jumped to any further 
 step.
 
-### Data Pre-processing:
+### Data Pre-processing
 
 - scplainer pre-processing scripts are in `scripts/make-data/scplainer/` 
 - omicsGMF pre-processing scripts are in `scripts/make-data/omicsGMF/` 
@@ -58,18 +58,18 @@ proteins that having high number of annotations. Random modules are stored in
 `data/modules/random_<annotation_database_name>/`, numbers at the end indicate 
 maximum term/pathway size to filter out broad terms.
 
+### Calculate Jaccard Index for Module Set Inconsistency
+
+`scripts/calculateConsistency.R` quantifies how similar detected module sets are
+when (a) the pre-processing strategy, (b) the module detection method, or (c) 
+the parameters are changed. Results are stored in `data/consistency_kegg.rds`.
+
 ### Calculate Biological Coherence (BHI) of Module Sets
 
 `scripts/calculateBHI.R` calculates BHI for each module set and also for 
 matching random module sets. Then, raw BHI values, z-score calculations and 
 all statistics are stored as a dataframe in 
 `data/benchmark/<annotation_database_name>.rds`
-
-### Calculate Jaccard Index for Module Set Inconsistency
-
-`scripts/calculateConsistency.R` quantifies how similar detected module sets are
-when (a) the pre-processing strategy, (b) the module detection method, or (c) 
-the parameters are changed. Results are stored in `data/consistency_kegg.rds`.
 
 ### Make Figures
 
