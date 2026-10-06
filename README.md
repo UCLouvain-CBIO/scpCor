@@ -71,6 +71,11 @@ matching random module sets. Then, raw BHI values, z-score calculations and
 all statistics are stored as a dataframe in 
 `data/benchmark/<annotation_database_name>.rds`
 
+### Rank Module Sets by BHI and Z-score
+
+`scripts/rankModules.R` filter and rank module sets by BHI and z-score. Results
+stored in `data/all_benchmark.rds`.
+
 ### Make Figures
 
 To plot:
