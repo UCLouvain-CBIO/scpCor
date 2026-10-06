@@ -2,7 +2,6 @@
 #!/usr/bin/env Rscript
 
 # Packages
-
 library("roxygen2")
 roxygenise()
 library("scp")
@@ -70,7 +69,8 @@ scatter_plot <- function(x, y, bc, names = NULL, position = "none") {
     stat_cor(aes(label = after_stat(r.label)), method = "pearson", color = "black",
              label.x.npc = "center", show.legend = FALSE, size = 3.5) +
     labs(x = names[1],y = names[2], title = names[3])+
-  theme(legend.position = position)
+  theme(legend.position = position) +
+    theme_minimal()
   g1
 }
 
@@ -134,14 +134,15 @@ metrics <- readRDS("data/metrics.rds")
 complete_metrics <- na.omit(metrics)
 
 ## Pairs that are most affected by Simpsons Paradox
-ind <- which(complete_metrics$ARI_unc >= 0.8 &
-               complete_metrics$CON_unc >= 0.8 &
+ind <- which(complete_metrics$ARI_unc >= 0 &
+               complete_metrics$CON_unc >= 0 &
                complete_metrics$n_unc > 20 &
                complete_metrics$n_br > 20, arr.ind = TRUE)
 top_hits <- complete_metrics[ind, ]
-dim(top_hits)
 
-pair <- 9 ## A Pair with 3 batches, (most include only 2)
+## Pair with batch effects masked genuine correlation
+which(top_hits$Var2 == "P00390" & top_hits$Var1 == "P11142")
+pair <- 18696 ## A Pair with 3 batches, (most include only 2)
 x_unc <- assay_unc[top_hits$Var1[pair], ]
 y_unc <- assay_unc[top_hits$Var2[pair], ]
 p1 <- scatter_plot(x_unc, y_unc, batch,
@@ -155,14 +156,39 @@ p2 <- scatter_plot(x_br, y_br, batch,
                              "scplainer corrected"),
                    position = "right")
 
-ggsave(
-  filename = "figures/BE_pairwise.jpeg",
-  plot = p1 + p2,
-  width = 2000, height = 1200, units = "px")
+## Pair with batch effects lead to correlation
+which(top_hits$Var2 == "P46777" & top_hits$Var1 == "Q99878")
+pair <- 331327 ## A Pair with 3 batches, (most include only 2)
+x_unc <- assay_unc[top_hits$Var1[pair], ]
+y_unc <- assay_unc[top_hits$Var2[pair], ]
+p3 <- scatter_plot(x_unc, y_unc, batch,
+                   names = c(top_hits$Var1[pair], top_hits$Var2[pair],
+                             "uncorrected"))
+
+x_br <- assay_br[top_hits$Var1[pair], ]
+y_br <- assay_br[top_hits$Var2[pair], ]
+p4 <- scatter_plot(x_br, y_br, batch,
+                   names = c(top_hits$Var1[pair], top_hits$Var2[pair],
+                             "scplainer corrected"),
+                   position = "right")
+
 # ggsave(
-#   filename = "figures/BE_pairwise.svg",
+#   filename = "figures/BE_pairwise_tp.jpeg",
 #   plot = p1 + p2,
-#   width = 2000, height = 1200, units = "px")
+#   width = 3000, height = 1200, units = "px")
+# ggsave(
+#   filename = "figures/BE_pairwise_tp.svg",
+#   plot = p1 + p2,
+#   width = 3000, height = 1200, units = "px")
+
+# ggsave(
+#   filename = "figures/BE_pairwise_fp.jpeg",
+#   plot = p3 + p4,
+#   width = 3000, height = 1200, units = "px")
+# ggsave(
+#   filename = "figures/BE_pairwise_fp.svg",
+#   plot = p3 + p4,
+#   width = 3000, height = 1200, units = "px")
 
 # Technical correlations end up in modules.
 ## Detect Protein Modules
@@ -202,5 +228,4 @@ ggsave(
 #   filename = "figures/BE_module.svg",
 #   plot = g,
 #   width = 2000, height = 1800, units = "px")
-
 

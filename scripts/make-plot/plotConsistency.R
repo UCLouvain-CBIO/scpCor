@@ -75,10 +75,10 @@ combined_plot <- (p1 + p2) +
     plot.tag.position = c(0, 1.05),
     plot.margin = margin(t = 25, r = 5, b = 5, l = 5)
   )
-# ggsave(
-#   filename = "figures/Figure2.svg",
-#   plot = combined_plot,
-#   width = 3800, height = 2200, units = "px")
+ggsave(
+  filename = "figures/Figure2.svg",
+  plot = combined_plot,
+  width = 3800, height = 2200, units = "px")
 ggsave(
   filename = "figures/Figure2.jpeg",
   plot = combined_plot,
@@ -111,11 +111,11 @@ p <- ggplot(all_results, aes(x = annotJI, y = medianJI)) +
     title = "Relationship between Annotation and Module JI"
   )
 # ggsave(
-#   filename = "figures/Figure3.svg",
+#   filename = "figures/supp_fig_2.svg",
 #   plot = p,
 #   width = 2000, height = 1500, units = "px")
 ggsave(
-  filename = "figures/Figure3.jpeg",
+  filename = "figures/supp_fig_2.jpeg",
   plot = p,
   width = 2000, height = 1500, units = "px")
 

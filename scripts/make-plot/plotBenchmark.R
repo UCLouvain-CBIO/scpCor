@@ -251,11 +251,11 @@ for (i in seq(1, 4)) {
     )
 
   ggsave(
-    filename = paste0("figures/Figure4", c("a", "b", "c", "d")[i], ".svg"),
+    filename = paste0("figures/Figure3", c("a", "b", "c", "d")[i], ".svg"),
     plot = p,
     width = 900, height = 400, units = "px")
   ggsave(
-    filename = paste0("figures/Figure4", c("a", "b", "c", "d")[i], ".jpeg"),
+    filename = paste0("figures/Figure3", c("a", "b", "c", "d")[i], ".jpeg"),
     plot = p,
     width = 900, height = 400, units = "px")
 }

@@ -118,11 +118,11 @@ p2 <- ggplot(plot_data, aes(x = Condition, y = Value_R, fill = Condition)) +
 
 # Save the plot
 ggsave(
-  filename = "figures/Figure6.jpeg",
+  filename = "figures/Figure5.jpeg",
   plot = p1,
   width = 3000, height = 2800, units = "px")
 # ggsave(
-#   filename = "figures/Figure6.svg",
+#   filename = "figures/Figure5.svg",
 #   plot = p,
 #   width = 3000, height = 2800, units = "px")
 

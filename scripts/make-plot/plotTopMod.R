@@ -151,11 +151,11 @@ combined_plot <- wrap_plots(plot_list, ncol = 3) +
 
 # Save the combined plot
 ggsave(
-  filename = "figures/Figure5.jpeg",
+  filename = "figures/Figure4.jpeg",
   plot = combined_plot,
-  width = 5300, height = 4000, units = "px")
+  width = 5300, height = 5000, units = "px")
 # ggsave(
-#   filename = "figures/Figure5.svg",
+#   filename = "figures/Figure4.svg",
 #   plot = combined_plot,
-#   width = 5300, height = 4000, units = "px")
+#   width = 5300, height = 5000, units = "px")
 

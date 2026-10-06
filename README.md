@@ -1,158 +1,89 @@
-# Correlated Protein Modules in Single Cell Proteomics
+
+# Evaluation of Protein Module Detection in Single Cell Proteomics
 
 ## Overview
 
-This repository is organized in package form to keep the analysis code 
-documented and reusable across the `scripts/`. Every script starts with
-`roxygen2::roxygenise()` followed by `library("scpCor")`, so the functions
-in `R/` need to be installed once as a local package before running
-anything: Root path should be `~/scpCor` before running.
+The repository contains scripts to reproduce the results of the 
+[article](link-to-be-added). 
 
-## Reproducing the full analysis
+This repository is structured as an R package to maintain clear documentation 
+for the analysis code. Every script starts with `roxygen2::roxygenise()` 
+followed by `library(scpCor)`, so the functions in `R/` loaded before running 
+scripts.
 
-### Required packages
+## Reproducing the Full Analysis
+
+### Required Packages
 ```r
 install.packages("BiocManager")
-pkgs <- c("roxygen2", "QFeatures", "scp", "scpdata", "SingleCellExperiment", 
-  "ggplot2", "ggpubr", "grid", "rsvg", "scater", "patchwork", "RColorBrewer",
-  "tidyverse", "purrr", "reshape2", "tibble", "BiocParallel", "parallel", 
-  "sgdGMF", "fullRankMatrix", "omicsGMF", "DelayedArray", "DOSE", "affy", 
-  "impute", "dynamicTreeCut", "fastICA", "flashClust", "FlowSOM", "ica", 
-  "kohonen", "pcaMethods", "WGCNA"
-)
+pkgs = c("roxygen2", "QFeatures", "scp", "scpdata", 
+    "ggplot2", "ggpubr", "grid", "rsvg", "scater", "pathcwork", "RColorBrewer", 
+    "tidyverse", "purr", "reshape2", "tibble", "BiocParallel", "parallel", 
+    "sgdGMF", "fullRankMatrix", "omicsGMF", "DelayedArray", "DOSE", "affy", 
+    "impute", "dynamicTreeCut", "fastICA", "flashClust", "FlowSOM", "ica", 
+    "kohonen", "pcaMethods", "WGCNA")
 BiocManager::install(pkgs)
 ```
 
-The pipeline is organized as a sequence of scripts, each inputting the
-outputs of the previous step. Intermediate results are saved to `data/`, so 
-scripts can be interrupted and re-run without recomputing already-finished work. 
+`data/` folder is provided separately: [data](<link-to-be-added>). All data are
+listed below already pre-computed, so it can be directly jumped to any further 
+step.
 
-The `data/` folder is provided separately: [data](<DATA_URL>). Extract it at the
-repository root before running any step. All datasets listed below are
-already provided as precomputed `.rds` files in `data/`, so you can also jump 
-directly to any further step.
+### Data Pre-processing:
 
-### Step 1 - Generate batch-corrected data
+- scplainer pre-processing scripts are in `scripts/make-data/scplainer/` 
+- omicsGMF pre-processing scripts are in `scripts/make-data/omicsGMF/` 
+- To combine all pre-processing strategies and calculate correlation matrices, 
+run `scripts/make-data/prepare_<data_name>.R` scripts.
 
-For each of the 7 datasets, two batch-correction pipelines are run on the
-raw data pulled from `scpdata`:
+Output files for the `prepare_<data_name>.R` scripts are in the `data/input/` 
+folder. These output objects contain list of differently pre-processed data 
+together with calculated correlation matrices.
 
-```r
-# scplainer batch correction
-"data/scplainer/scripts/leduc2022.R"
-"data/scplainer/scripts/specht2021.R"
-"data/scplainer/scripts/woo2022.R"
-"data/scplainer/scripts/derks2022.R"
-"data/scplainer/scripts/khan2023.R"
-"data/scplainer/scripts/krull2024.R"
-"data/scplainer/scripts/schoof2021.R"
+### Detect Protein Modules
 
-# omicsGMF batch correction
-"data/omicsGMF/scripts/leduc2022.R"
-"data/omicsGMF/scripts/specht2021.R"
-"data/omicsGMF/scripts/woo2022.R"
-"data/omicsGMF/scripts/derks2022.R"
-"data/omicsGMF/scripts/khan2023.R"
-"data/omicsGMF/scripts/krull2024.R"
-"data/omicsGMF/scripts/schoof2021.R"
-```
+`scripts/detectModules.R` script loop through each dataset 
+(cell type/treatment), pre-processing strategy, module detection method, and
+parameter. It generates module sets together with enrichment of modules across
+KEGG Pathways and GO Annotations. All module sets and enrichment results are
+stored in `data/modules/` as lists.
 
-Each script produces `data/scplainer/<dataset>_corrected.rds` or
-`data/omicsGMF/<dataset>_corrected.rds`, batch-corrected protein level data 
-as a `SingleCellExperiment` object. 
+### Generate Random Module Sets
 
-### Step 2 - Prepare per-dataset input objects
+`scripts/generateRandom.R` generate 200 matching random module sets for each 
+module set in the previous step. Here "matching"" refers to comparable number of 
+annotation per protein in random modules. For example, a module with proteins 
+that having high number of annotations, have a matching random module with 
+proteins that having high number of annotations. Random modules are stored in 
+`data/modules/random_<annotation_database_name>/`, numbers at the end indicate 
+maximum term/pathway size to filter out broad terms.
 
-```r
-"scripts/prepare_leduc2022.R"
-"scripts/prepare_specht2021.R"
-"scripts/prepare_woo2022.R"
-"scripts/prepare_derks2022.R"
-"scripts/prepare_khan2023.R"
-"scripts/prepare_krull2024.R"
-"scripts/prepare_schoof2021.R"
-```
+### Calculate Biological Coherence (BHI) of Module Sets
 
-Each `prepare_*.R` script:
+`scripts/calculateBHI.R` calculates BHI for each module set and also for 
+matching random module sets. Then, raw BHI values, z-score calculations and 
+all statistics are stored as a dataframe in 
+`data/benchmark/<annotation_database_name>.rds`
 
-1. Loads the raw dataset from `scpdata` and performs minimal QC/processing or 
-load not batch corrected peptide data to obtain an uncorrected protein matrix 
-(`uncorrected`), used as a negative control.
-2. Loads the dataset's originally published, corrected quantitative matrix 
-(`published`).
-3. Loads the `scplainer`- and `omicsGMF`-corrected matrices from Step 1.
-4. Computes complete pairwise Pearson and Spearman correlation matrices for 
-every preprocessing x cell type combination, both with and without 
-missing-value imputation where applicable.
-5. Saves everything into a single list to `data/input/<dataset>.rds`.
+### Calculate Jaccard Index for Module Set Inconsistency
 
-### Step 3 - Detect protein modules
+`scripts/calculateConsistency.R` quantifies how similar detected module sets are
+when (a) the pre-processing strategy, (b) the module detection method, or (c) 
+the parameters are changed. Results are stored in `data/consistency_kegg.rds`.
 
-```r
-"scripts/detectModules.R"
-```
+### Make Figures
 
-For every dataset in `data/input/`, and for every combination of
-preprocessing (`uncorrected`, `published`, `scplainer`, `omicsGMF`), cell 
-type/condition, and correlation type (Pearson/Spearman), all module detection 
-methods returned by `moduleDetectionMethods()` are run over their full 
-parameter grids. Detected modules are functionally interpreted via GO and KEGG
-over-representation analysis. Results are saved to `data/modules/<dataset>.rds`. 
-This is the most compute-intensive step and is parallelized.
+To plot:
 
-### Step 4 - Generate matched random modules
+`scripts/make-plot/plotConsistency.R` Figure 2 and supplementary figure 2.
 
-```r
-"scripts/generateRandom.R"
-```
+`scripts/make-plot/plotBenchmark.R` Figure 3 and supplementary figures 3.1-3.28
 
-For each of 4 annotations (KEGG, GO Biological Process, GO Cellular Component, 
-GO Molecular Function) and every detected module set, generate 200 random module 
-sets of matching size and annotation frequency. Saved to:
-`data/modules/random_<annot><max_term_size>/<preprocess>_<cellType>_<dataset>.rds`.
+`scripts/make-plot/plotTopMod.R` to plot Figure 4.
 
-### Step 5 - Biological coherence of module sets (Biological Homogeneity Index)
+`scripts/make-plot/plotMissing.R` to plot Figure 5.
 
-```r
-"scripts/benchmark.R"
-```
+`scripts/make-plot/plotPCA.R` to plot supplementary figures 1.1-1.7
 
-For every module set and annotation database, computes the observed BHI
-(`bhi()`) and compares it against the null distribution from Step 4,
-producing an empirical p-value, a z-score, and Shapiro-Wilk normality
-statistics. Aggregated results are saved to
-`data/benchmark/<annot><max_term_size>.rds` (e.g. `kegg200.rds`,
-`go_bp200.rds`, `go_cc200.rds`, `go_mf200.rds`).
-
-### Step 6 - Module consistency analysis
-
-```r
-"scripts/calculateConsistency.R"
-```
-
-Quantifies how consistent detected modules are when (a) the preprocessing 
-strategy, (b) the module detection method, or (c) the method's hyperparameters 
-are changed, holding the other two fixed. For every valid pair of module sets, 
-computes Jaccard index between the sets of modules and their enriched KEGG 
-terms. Results are saved to `data/consistency_kegg.rds`.
-
-### Step 7 - Generate figures
-
-```r
-## Calculate and save Jaccard Index between module sets (data for Figure 2 & 3)
-"scripts/calculateConsistency.R" 
-"scripts/plotConsistency.R" # Consistency of module sets (plot Figure 2 & 3)
-
-## Rank detected module sets by BHI and z-scores (data for Fig 4 & 5)
-"scripts/calculateBenchmark.R" 
-"scripts/plotBenchmark.R" # Plot summary of best-performing modules (Figure 4)
-"scripts/plotTopMod.R" # Shared/Unique enrichments of best modules (Figure 5)
-
-## Plot number of overlapping observations in module and non-module proteins 
-"scripts/plotMissing.R" # Plot Figure 6
-
-## Supplemetary Figures
-"scripts/plotTopModEnrich.R" # Enrichment results of best modules (supp. figs)
-"scripts/plotPCA.R" # PCA plots per dataset x preprocessing (supp. figs)
-```
+`scripts/make-plot/plotTopModEnrich.R` to plot supplementary figures 4.1-4.56
 
