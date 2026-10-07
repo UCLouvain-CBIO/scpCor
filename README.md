@@ -6,10 +6,9 @@
 The repository contains scripts to reproduce the results of the 
 [article](link-to-be-added). 
 
-This repository is structured as an R package to maintain clear documentation 
-for the analysis code. Every script starts with `roxygen2::roxygenise()` 
-followed by `library(scpCor)`, so the functions in `R/` loaded before running 
-scripts.
+It is structured as an R package to maintain clear documentation for the 
+analysis. Every script starts with `roxygen2::roxygenise()` followed by 
+`library(scpCor)`, so the functions in `R/` loaded before running scripts.
 
 ## Reproducing the Full Analysis
 
@@ -67,8 +66,8 @@ the parameters are changed. Results are stored in `data/consistency_kegg.rds`.
 ### Calculate Biological Coherence (BHI) of Module Sets
 
 `scripts/calculateBHI.R` calculates BHI for each module set and also for 
-matching random module sets. Then, raw BHI values, z-score calculations and 
-all statistics are stored as a dataframe in 
+matching random module sets. Then, raw BHI values, z-score and related 
+statistics are stored as a dataframe in 
 `data/benchmark/<annotation_database_name>.rds`
 
 ### Rank Module Sets by BHI and Z-score
@@ -84,13 +83,13 @@ To plot:
 
 `scripts/make-plot/plotBenchmark.R` Figure 3 and supplementary figures 3.1-3.28
 
-`scripts/make-plot/plotTopMod.R` to plot Figure 4.
+`scripts/make-plot/plotTopMod.R` Figure 4.
 
-`scripts/make-plot/plotMissing.R` to plot Figure 5.
+`scripts/make-plot/plotMissing.R` Figure 5.
 
-`scripts/make-plot/plotPCA.R` to plot supplementary figures 1.1-1.7
+`scripts/make-plot/plotPCA.R` supplementary figures 1.1-1.7
 
-`scripts/make-plot/plotTopModEnrich.R` to plot supplementary figures 4.1-4.56
+`scripts/make-plot/plotTopModEnrich.R` supplementary figures 4.1-4.56
 
-`scripts/make-plot/plotBatchEffects.R` to plot supplementary figures 5.1-5.3
+`scripts/make-plot/plotBatchEffects.R` supplementary figures 5.1-5.3
 
