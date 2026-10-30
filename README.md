@@ -17,7 +17,7 @@ analysis. Every script starts with `roxygen2::roxygenise()` followed by
 install.packages("BiocManager")
 pkgs = c("roxygen2", "QFeatures", "scp", "scpdata", 
     "ggplot2", "ggpubr", "grid", "rsvg", "scater", "patchwork", "RColorBrewer", 
-    "tidyverse", "purr", "reshape2", "tibble", "Hmisc", "BiocParallel", 
+    "tidyverse", "purrr", "reshape2", "tibble", "Hmisc", "BiocParallel", 
     "parallel", "sgdGMF", "fullRankMatrix", "omicsGMF", "DelayedArray", "DOSE", 
     "affy", "impute", "dynamicTreeCut", "fastICA", "flashClust", "FlowSOM", 
     "ica", "kohonen", "pcaMethods", "WGCNA")
