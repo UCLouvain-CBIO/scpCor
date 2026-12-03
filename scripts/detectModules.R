@@ -154,8 +154,11 @@ for (file in files) {
             ## ORA
             added <- TRUE
             modules <- lapply(modules, function(x) {unlist(strsplit(x, ";"))})
-            interprets_go <- mclapply(modules, enrichParallel, GO_DATA, mc.cores = cores)
-            interprets_kegg <- mclapply(modules, enrichParallel, KEGG_DATA, mc.cores = cores)
+            interprets_go <- mclapply(modules, enrichParallel, DATA = GO_DATA,
+                                      universe = universe, mc.cores = cores)
+            interprets_kegg <- mclapply(modules, enrichParallel,
+                                        DATA = KEGG_DATA, universe = universe,
+                                        mc.cores = cores)
             all_results[[name]] <- list(modules = modules,
                                         interprets_go = interprets_go,
                                         interprets_kegg = interprets_kegg)

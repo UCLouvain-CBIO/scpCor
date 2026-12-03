@@ -6,6 +6,10 @@
 #'
 #' @param module A character vector of gene identifiers representing a module
 #' or gene cluster to test for enrichment.
+#' @param DATA A list-like object containing GO annotation mappings
+#' (e.g. `EXTID2PATHID`, `PATHID2EXTID`, and `PATHID2NAME`).
+#' @param universe Optional character vector of background proteins to use for
+#' enrichment. If missing, defaults to all genes in `GO_DATA`.
 #' @param pvalueCutoff Numeric; significance threshold for enrichment p-values.
 #' Default is `0.01`.
 #'
@@ -30,6 +34,6 @@
 #' @export
 #'
 
-enrichParallel <- function(module, DATA, pvalueCutoff = 0.01) {
+enrichParallel <- function(module, DATA, universe, pvalueCutoff = 0.01) {
   enrichGOlight(module, DATA, universe = universe, pvalueCutoff = pvalueCutoff)$ID
 }

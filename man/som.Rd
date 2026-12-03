@@ -15,8 +15,8 @@ features per cluster). Grid units with fewer features than \code{minCSize} are
 discarded. Default is 5.}
 
 \item{grid_size}{An integer or a 2-element numeric vector specifying the
-dimensions ($x \times y$) of the SOM grid. If a single integer is provided, a
-square grid (\code{grid_size} $\times$ \code{grid_size}) is constructed. Default is 5.}
+dimensions of the SOM grid. If a single integer is provided, a
+square grid (\code{grid_size} x \code{grid_size}) is constructed. Default is 5.}
 }
 \value{
 A named list where each element represents a SOM node/module ID and

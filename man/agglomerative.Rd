@@ -7,7 +7,7 @@
 agglomerative(corData, minCSize = 5, method = "average")
 }
 \arguments{
-\item{corData}{A symmetric numeric matrix ($N \times N$) containing pairwise
+\item{corData}{A symmetric numeric matrix (N x N) containing pairwise
 correlation coefficients.}
 
 \item{minCSize}{An integer specifying the minimum module size (number of
@@ -29,7 +29,7 @@ tree cutting.
 }
 \details{
 Pairwise correlation coefficients are converted into dissimilarity distances
-($1 - \text{corData}$). Agglomerative hierarchical clustering is computed via
+(1 - corData). Agglomerative hierarchical clustering is computed via
 \code{\link[cluster]{agnes}}, and adaptive module boundaries are identified
 using \code{\link[dynamicTreeCut]{cutreeDynamic}}.
 }

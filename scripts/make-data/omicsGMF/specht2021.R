@@ -113,8 +113,6 @@ specht <- joinAssays(specht, i = peptideAssays,
 ####---- Log-transformation ----####
 specht <- logTransform(specht, i = "peptides", name = "logintensities")
 
-
-
 ####---- Model the data ----####
 sce <- getWithColData(specht, "logintensities")
 names(assays(sce)) <- "logintensities"
@@ -160,6 +158,9 @@ sce <- runGMF(
 # `scater` package, specifying "GMF" as the dimension reduction method.
 plotReducedDim(sce, dimred = "GMF", colour_by = "SampleType")
 plotReducedDim(sce, dimred = "GMF", colour_by = "lcbatch")
+
+## Save modeled data
+saveRDS(sce, paste0(dataDir, "specht2021_modelled.rds"))
 
 # Get the GMF results
 gmf <- attributes(reducedDim(sce, "GMF"))

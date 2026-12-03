@@ -14,13 +14,13 @@ all_results <- readRDS("data/consistency_kegg.rds") |>
   ungroup()
 
 ## Rename dataset names
-all_results$data <- sub("derks2021.rds", "Derks et. al., (2021)", all_results$data)
-all_results$data <- sub("khan2023.rds", "Khan et. al., (2023)", all_results$data)
-all_results$data <- sub("krull2024.rds", "Krull et. al., (2024)", all_results$data)
-all_results$data <- sub("leduc2022.rds", "Leduc et. al., (2022)", all_results$data)
-all_results$data <- sub("schoof2021.rds", "Schoof et. al., (2021)", all_results$data)
-all_results$data <- sub("specht2021.rds", "Specht et. al., (2021)", all_results$data)
-all_results$data <- sub("woo2022.rds", "Woo et. al., (2022)", all_results$data)
+all_results$data <- sub("derks2021.rds", "Derks et al. (2023)", all_results$data)
+all_results$data <- sub("khan2023.rds", "Khan et al. (2025)", all_results$data)
+all_results$data <- sub("krull2024.rds", "Krull et al. (2024)", all_results$data)
+all_results$data <- sub("leduc2022.rds", "Leduc et al. (2022)", all_results$data)
+all_results$data <- sub("schoof2021.rds", "Schoof et al. (2021)", all_results$data)
+all_results$data <- sub("specht2021.rds", "Specht et al. (2021)", all_results$data)
+all_results$data <- sub("woo2022.rds", "Woo et al. (2022)", all_results$data)
 
 ## Rename cell type names
 all_results$cell_type <- sub("mono", "Monocyte", all_results$cell_type)
@@ -69,7 +69,7 @@ p2 <- ggplot(all_results, aes(x = Change, y = annotJI, color = Change)) +
     title = "Interpretation Overlaps"
   )
 combined_plot <- (p1 + p2) +
-  plot_annotation(tag_levels = 'a', tag_suffix = ')') &
+  plot_annotation(tag_levels = "A") &
   theme(
     plot.tag = element_text(size = 14, face = "bold"),
     plot.tag.position = c(0, 1.05),

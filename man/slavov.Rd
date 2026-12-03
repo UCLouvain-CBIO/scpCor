@@ -33,20 +33,20 @@ correlation structure between two conditions.
 \details{
 The function splits \code{dataQuant} into two groups based on \code{conds} and computes
 condition-specific pairwise correlation matrices ($R_1$ and $R_2$).
-A differential correlation matrix is derived as $\Delta R = |R_1 - R_2|$,
-which is converted to a dissimilarity metric ($1 - \Delta R$). Features are
+A differential correlation matrix is derived as Delta R = |R_1 - R_2|,
+which is converted to a dissimilarity metric (1 - Delta R). Features are
 clustered using average linkage hierarchical clustering
 (\code{\link[stats]{hclust}}) and dynamic module detection via
 \code{\link[dynamicTreeCut]{cutreeDynamic}}.
 }
 \examples{
-# Create sample data matrix (20 features x 20 samples)
+# Create sample data matrix (20 features x 60 samples)
 set.seed(123)
 features <- paste0("Gene_", 1:20)
-dataQuant <- matrix(rnorm(20 * 20), nrow = 20, ncol = 20, dimnames = list(features, NULL))
+dataQuant <- matrix(rnorm(20 * 60), nrow = 20, ncol = 60, dimnames = list(features, NULL))
 
-# Define two conditions (10 samples each)
-conds <- c(rep("Control", 10), rep("Treated", 10))
+# Define two conditions (30 samples each)
+conds <- c(rep("Control", 30), rep("Treated", 30))
 
 # Run differential correlation module analysis
 modules <- slavov(dataQuant, conds, method = "pearson", minCSize = 3)

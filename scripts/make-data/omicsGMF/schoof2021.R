@@ -170,6 +170,9 @@ sce <- runGMF(
 plotReducedDim(sce, dimred = "GMF", colour_by = "Population")
 plotReducedDim(sce, dimred = "GMF", colour_by = "Plate")
 
+## Save modeled data
+saveRDS(sce, paste0(dataDir, "schoof2021_modelled.rds"))
+
 # Get the GMF results
 gmf <- attributes(reducedDim(sce, "GMF"))
 X <- gmf$X

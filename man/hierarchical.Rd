@@ -7,7 +7,7 @@
 hierarchical(corData, minCSize = 5, method = "average")
 }
 \arguments{
-\item{corData}{A symmetric numeric matrix ($N \times N$) containing pairwise
+\item{corData}{A symmetric numeric matrix (N x N) containing pairwise
 correlation coefficients.}
 
 \item{minCSize}{An integer specifying the minimum module size (number of
@@ -28,7 +28,7 @@ correlation matrix using hierarchical clustering followed by dynamic tree
 cutting.
 }
 \details{
-The dissimilarity matrix is calculated as \eqn{1 - \text{corData}}.
+The dissimilarity matrix is calculated as 1 - corData.
 Hierarchical clustering is performed using \code{\link[stats]{hclust}}, and
 adaptive module boundaries are identified using
 \code{\link[dynamicTreeCut]{cutreeDynamic}}.

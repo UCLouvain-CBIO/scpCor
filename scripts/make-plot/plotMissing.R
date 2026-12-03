@@ -57,20 +57,20 @@ for (data_name in data_names) {
   nonmod_n_vec <- nonmod_n_vec[!corNA]
 
   clean_title <- switch(data_name,
-                        "derks2021_mela" = "Derks et. al., (2021), Melanoma",
-                        "derks2021_U937" = "Derks et. al., (2021), U-937",
-                        "khan2023_day0" = "Khan et. al., (2023), Control",
-                        "khan2023_day9" = "Khan et. al., (2023), TGFB",
-                        "krull2024_control" ="Krull et. al., (2024), Control",
-                        "krull2024_IFNy" ="Krull et. al., (2024), IFNy",
-                        "leduc2022_mela" = "Leduc et. al., (2022), Melanoma",
-                        "leduc2022_mono" = "Leduc et. al., (2022), Monocyte",
-                        "schoof2021_cdPos" = "Schoof et. al., (2021), CD38 +",
-                        "schoof2021_LSC" = "Schoof et. al., (2021), LSC",
-                        "specht2021_mono" = "Specht et. al., (2021), Monocyte",
-                        "specht2021_macro" = "Specht et. al., (2021), Macrophage",
-                        "woo2022_control" = "Woo et. al., (2022), Control",
-                        "woo2022_LPS48" = "Woo et. al., (2022), LPS")
+                        "derks2021_mela" = "Derks et al. (2023), Melanoma",
+                        "derks2021_U937" = "Derks et al. (2023), U-937",
+                        "khan2023_day0" = "Khan et al. (2025), Control",
+                        "khan2023_day9" = "Khan et al. (2025), TGFB",
+                        "krull2024_control" ="Krull et al. (2024), Control",
+                        "krull2024_IFNy" ="Krull et al. (2024), IFNy",
+                        "leduc2022_mela" = "Leduc et al. (2022), Melanoma",
+                        "leduc2022_mono" = "Leduc et al. (2022), Monocyte",
+                        "schoof2021_cdPos" = "Schoof et al. (2021), CD38 +",
+                        "schoof2021_LSC" = "Schoof et al. (2021), LSC",
+                        "specht2021_mono" = "Specht et al. (2021), Monocyte",
+                        "specht2021_macro" = "Specht et al. (2021), Macrophage",
+                        "woo2022_control" = "Woo et al. (2022), Control",
+                        "woo2022_LPS48" = "Woo et al. (2022), LPS")
 
   # Store everything with a Dataset identifier column
   all_box_data[[data_name]] <- rbind(
@@ -118,11 +118,11 @@ p2 <- ggplot(plot_data, aes(x = Condition, y = Value_R, fill = Condition)) +
 
 # Save the plot
 ggsave(
-  filename = "figures/Figure5.jpeg",
+  filename = "figures/Figure6.jpeg",
   plot = p1,
   width = 3000, height = 2800, units = "px")
 # ggsave(
 #   filename = "figures/Figure5.svg",
-#   plot = p,
+#   plot = p1,
 #   width = 3000, height = 2800, units = "px")
 

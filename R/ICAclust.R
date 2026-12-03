@@ -27,14 +27,15 @@
 #' 17;12(7):e0181195. doi: 10.1371/journal.pone.0181195.
 #'
 #' @examples
-#' # Create a 10x20 (features x samples) random matrix with NAs
+#' # Create a 10x20 (features x samples) random matrix
 #' set.seed(123)
 #' dataQuant <- matrix(runif(10 * 20), nrow = 10, ncol = 20)
+#' rownames(dataQuant) <- seq_len(nrow(dataQuant))
 #'
 #' # Perform clustering using ICAclust
-#' clusters <- ICAclust(dataQuant)
 #'
 #' @importFrom fastICA fastICA
+#' @importFrom stats dist
 #' @export
 
 ICAclust <- function(dataQuant, var_thr = 0.5, minCSize = 5) {
@@ -55,7 +56,8 @@ ICAclust <- function(dataQuant, var_thr = 0.5, minCSize = 5) {
   hc.ICA <- stats::hclust(dist(dataQuant.ICA$S), method = "ward.D")
 
   # Apply dynamic tree cutting to identify modules
-  dynamicMods <- cutreeDynamic(dendro = hc.ICA, minClusterSize = minCSize)
+  dynamicMods <- cutreeDynamic(dendro = hc.ICA, minClusterSize = minCSize,
+                               method = "tree")
 
   # Convert clustering results to a data frame
   modules <- as.data.frame(dynamicMods)

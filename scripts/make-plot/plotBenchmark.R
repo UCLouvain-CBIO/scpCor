@@ -92,13 +92,13 @@ for (i in seq(1, 4)) {
 
     my_plot <- function(data, scoring, tit = TRUE) {
       data_label <- switch(data_name,
-                           derks2021 = "Derks et. al., (2021)",
-                           khan2023 = "Khan et. al., (2023)",
-                           krull2024 = "Krull et. al., (2024)",
-                           leduc2022 = "Leduc et. al., (2022)",
-                           schoof2021 = "Schoof et. al., (2021)",
-                           specht2021 = "Specht et. al., (2021)",
-                           woo2022 = "Woo et. al., (2022)")
+                           derks2021 = "Derks et al. (2023)",
+                           khan2023 = "Khan et al. (2025)",
+                           krull2024 = "Krull et al. (2024)",
+                           leduc2022 = "Leduc et al. (2022)",
+                           schoof2021 = "Schoof et al. (2021)",
+                           specht2021 = "Specht et al. (2021)",
+                           woo2022 = "Woo et al. (2022)")
 
       if (tit) {
         title <- paste("Module Set BHI Scores with", annot)
@@ -153,6 +153,23 @@ for (i in seq(1, 4)) {
 
     plot_data_z <- plot_data_z |>
       mutate(preprocess = factor(preprocess, levels = all_preprocess))
+
+    ## Rename cell types
+    plot_data$cell_type <- sub("mono", "Monocyte", plot_data$cell_type)
+    plot_data$cell_type <- sub("macro", "Macrophage", plot_data$cell_type)
+    plot_data$cell_type <- sub("day0", "Control", plot_data$cell_type)
+    plot_data$cell_type <- sub("day9", "TGFB", plot_data$cell_type)
+    plot_data$cell_type <- sub("cdPos", "CD 38+", plot_data$cell_type)
+    plot_data$cell_type <- sub("control", "Control", plot_data$cell_type)
+    plot_data$cell_type <- sub("mela", "Melanoma", plot_data$cell_type)
+
+    plot_data_z$cell_type <- sub("mono", "Monocyte", plot_data_z$cell_type)
+    plot_data_z$cell_type <- sub("macro", "Macrophage", plot_data_z$cell_type)
+    plot_data_z$cell_type <- sub("day0", "Control", plot_data_z$cell_type)
+    plot_data_z$cell_type <- sub("day9", "TGFB", plot_data_z$cell_type)
+    plot_data_z$cell_type <- sub("cdPos", "CD 38+", plot_data_z$cell_type)
+    plot_data_z$cell_type <- sub("control", "Control", plot_data_z$cell_type)
+    plot_data_z$cell_type <- sub("mela", "Melanoma", plot_data_z$cell_type)
 
     p1 <- my_plot(plot_data, "BHI")
     p2 <- my_plot(plot_data_z, "BHI Z-score", tit = FALSE)

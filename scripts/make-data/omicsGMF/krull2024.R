@@ -157,6 +157,9 @@ sce <- runGMF(
 plotReducedDim(sce, dimred = "GMF", colour_by = "SampleType")
 plotReducedDim(sce, dimred = "GMF", colour_by = "Date")
 
+## Save modeled data
+saveRDS(sce, paste0(dataDir, "krull2024_modelled.rds"))
+
 # Get the GMF results
 gmf <- attributes(reducedDim(sce, "GMF"))
 X <- gmf$X

@@ -7,7 +7,7 @@
 wgcna(cor_mat, sft_thr = NA_integer_, type = "unsigned", minCSize = 5)
 }
 \arguments{
-\item{cor_mat}{A symmetric numeric matrix ($N \times N$) containing pairwise
+\item{cor_mat}{A symmetric numeric matrix (N x N) containing pairwise
 correlation coefficients.}
 
 \item{sft_thr}{An integer specifying the soft-thresholding power. If

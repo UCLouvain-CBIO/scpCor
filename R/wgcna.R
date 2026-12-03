@@ -7,7 +7,7 @@
 #' @details
 #' The pipeline follows standard WGCNA module detection steps.
 #'
-#' @param cor_mat A symmetric numeric matrix ($N \times N$) containing pairwise
+#' @param cor_mat A symmetric numeric matrix (N x N) containing pairwise
 #' correlation coefficients.
 #' @param sft_thr An integer specifying the soft-thresholding power. If
 #' `NA_integer_` (default), the power is automatically estimated using

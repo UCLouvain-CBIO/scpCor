@@ -17,8 +17,6 @@ coefficients for condition 2.}
 Automatically determined if not provided.}
 
 \item{minCSize}{Minimum number of features in each cluster. Default is 5.}
-
-\item{method}{Clustering method to be used in hierarchical clustering.}
 }
 \value{
 A list of clusters, where each cluster contains feature names.

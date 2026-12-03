@@ -16,6 +16,22 @@ all_results <- all_benchmark$benchmark
 universes <- all_benchmark$universes
 best_mods <- all_benchmark$best_mods
 
+## Load KEGG and GO annotations
+kegg <- readRDS(paste0("data/KEGG_DATA.rds"))
+go <- readRDS(paste0("data/GO_DATA.rds"))
+
+kegg_m <- readRDS(paste0("data/KEGG_DATA_mouse.rds"))
+go_m <- readRDS(paste0("data/GO_DATA_mouse.rds"))
+
+## Rename cell type names
+all_results$cell_type <- sub("mono", "Monocyte", all_results$cell_type)
+all_results$cell_type <- sub("macro", "Macrophage", all_results$cell_type)
+all_results$cell_type <- sub("day0", "Control", all_results$cell_type)
+all_results$cell_type <- sub("day9", "TGFB", all_results$cell_type)
+all_results$cell_type <- sub("cdPos", "CD 38+", all_results$cell_type)
+all_results$cell_type <- sub("control", "Control", all_results$cell_type)
+all_results$cell_type <- sub("mela", "Melanoma", all_results$cell_type)
+
 ## Enrichments of best module sets
 idx <- seq(1, nrow(all_results))
 all_res <- list()
@@ -26,13 +42,25 @@ for (id in idx) {
     module <- modules[[i]]
     org <- if (dataset == "woo2022") "mmu" else "hsa"
     data_base <- all_results$annotation[id]
-    if (data_base == "kegg200") {
-      res <- clusterProfiler::enrichKEGG(module,
-                                         organism = org,
-                                         keyType = "uniprot",
-                                         pvalueCutoff = padj_thr,
-                                         universe = universes[[dataset]],
-                                         maxGSSize = annot_size_thr)
+    if (data_base == "kegg200") { ## KEGG reject to many requests, internal call
+      if (org == "hsa") {
+        res <- clusterProfiler::enricher(module,
+                    TERM2GENE = stack(kegg$PATHID2EXTID)[, c("ind", "values")],
+                    TERM2NAME = data.frame(term = names(kegg$PATHID2NAME),
+                                           name = unname(kegg$PATHID2NAME)),
+                    pvalueCutoff = padj_thr,
+                    universe = universes[[dataset]],
+                    maxGSSize = annot_size_thr)
+      } else {
+        res <- clusterProfiler::enricher(module,
+                    TERM2GENE = stack(kegg_m$PATHID2EXTID)[, c("ind", "values")],
+                    TERM2NAME = data.frame(term = names(kegg_m$PATHID2NAME),
+                                           name = unname(kegg_m$PATHID2NAME)),
+                    pvalueCutoff = padj_thr,
+                    universe = universes[[dataset]],
+                    maxGSSize = annot_size_thr)
+      }
+
     } else if(data_base != "kegg200") {
       if (data_base == "go_cc200") my_ont <- "CC"
       if (data_base == "go_mf200") my_ont <- "MF"
@@ -63,9 +91,6 @@ for (id in idx) {
 }
 
 ## Term/pathway sizes
-kegg <- readRDS(paste0("data/KEGG_DATA.rds"))
-go <- readRDS(paste0("data/GO_DATA.rds"))
-
 kegg_size <- unlist(lapply(kegg$PATHID2EXTID, length))
 go_size <- unlist(lapply(go$PATHID2EXTID, length))
 
@@ -103,13 +128,13 @@ make_enrich_plot <- function(id, show_title = TRUE) {
     tibble()
   }
   l <- all_results[id, ]
-  l$dataset <- sub("derks2021", "Derks et. al., (2021)", l$dataset)
-  l$dataset <- sub("khan2023", "Khan et. al., (2023)", l$dataset)
-  l$dataset <- sub("krull2024", "Krull et. al., (2024)", l$dataset)
-  l$dataset <- sub("leduc2022", "Leduc et. al., (2022)", l$dataset)
-  l$dataset <- sub("schoof2021", "Schoof et. al., (2021)", l$dataset)
-  l$dataset <- sub("specht2021", "Specht et. al., (2021)", l$dataset)
-  l$dataset <- sub("woo2022", "Woo et. al., (2022)", l$dataset)
+  l$dataset <- sub("derks2021", "Derks et al. (2023)", l$dataset)
+  l$dataset <- sub("khan2023", "Khan et al. (2025)", l$dataset)
+  l$dataset <- sub("krull2024", "Krull et al. (2024)", l$dataset)
+  l$dataset <- sub("leduc2022", "Leduc et al. (2022)", l$dataset)
+  l$dataset <- sub("schoof2021", "Schoof et al. (2021)", l$dataset)
+  l$dataset <- sub("specht2021", "Specht et al. (2021)", l$dataset)
+  l$dataset <- sub("woo2022", "Woo et al. (2022)", l$dataset)
 
   best_by <- l$metric
   data_label <- paste(c(l$dataset, l$cell_type), collapse = ", ")
@@ -182,6 +207,16 @@ for (pi in 1:nrow(pairs)) {
   } else {
     blank_plot
   }
+
+  ## Safe file saving
+  if (ct == "Monocyte") ct <- "mono"
+  if (ct == "Macrophage") ct <- "macro"
+  if (ct == "Control") ct <- "day0"
+  if (ct == "TGFB") ct <- "day9"
+  if (ct == "CD 38+") ct <- "cdPos"
+  if (ct == "Control") ct <- "control"
+  if (ct == "Melanoma") ct <- "mela"
+
   save_label <- paste(c(ds, ct), collapse = "_")
   save_label <- switch(ann,
                        kegg200 = paste0("bestKEGG/", save_label),
@@ -190,8 +225,8 @@ for (pi in 1:nrow(pairs)) {
                        go_bp200 = paste0("bestGOBP/", save_label)
   )
   # ggsave(filename = paste0("figures/", save_label, ".svg"),
-  #        plot = p_bhi + p_zscore, width = 3600, height = 1500, units = "px")
+  #        plot = p_bhi + p_zscore, width = 4200, height = 2000, units = "px")
   ggsave(filename = paste0("figures/", save_label, ".jpeg"),
-         plot = p_bhi + p_zscore, width = 3600, height = 1500, units = "px")
+         plot = p_bhi + p_zscore, width = 4200, height = 2000, units = "px")
 }
 

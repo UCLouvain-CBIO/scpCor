@@ -32,12 +32,12 @@ bhi <- function(modules, annotations) {
   universe <- unique(unlist(modules))
 
   # Filter annotation data
-  data_filtered <- subset(annotations, to %in% universe)
+  data_filtered <- annotations[annotations$to %in% universe, , drop = FALSE]
 
   # Remove pathways ('from') that occur only once
   from_counts <- table(data_filtered$from)
   keep_from <- names(from_counts[from_counts > 1])
-  data_filtered <- subset(data_filtered, from %in% keep_from)
+  data_filtered <- data_filtered[data_filtered$from %in% keep_from, , drop = FALSE]
 
   # Create a binary annotation matrix (proteins x pathways)
   annot <- as.matrix(table(data_filtered$to, data_filtered$from) > 0)

@@ -166,6 +166,9 @@ sce <- runGMF(
 plotReducedDim(sce, dimred = "GMF", colour_by = "SampleType")
 plotReducedDim(sce, dimred = "GMF", colour_by = "lcbatch")
 
+## Save modeled data
+saveRDS(sce, paste0(dataDir, "leduc2022_modelled.rds"))
+
 # Get the GMF results
 gmf <- attributes(reducedDim(sce, "GMF"))
 X <- gmf$X

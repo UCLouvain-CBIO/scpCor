@@ -76,7 +76,7 @@ and \code{get_enriched()} to filter and format results.
 # Example usage:
 data(GO_DATA_example)
 genes <- c("GeneA", "GeneB", "GeneC")
-res <- enrichGOlight(genes, GO_DATA_example, ont = "BP")
+res <- enrichGOlight(genes, GO_DATA_example, \%>\% = "BP")
 head(as.data.frame(res))
 }
 

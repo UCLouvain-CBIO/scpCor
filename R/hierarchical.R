@@ -6,12 +6,12 @@
 #' cutting.
 #'
 #' @details
-#' The dissimilarity matrix is calculated as \eqn{1 - \text{corData}}.
+#' The dissimilarity matrix is calculated as 1 - corData.
 #' Hierarchical clustering is performed using \code{\link[stats]{hclust}}, and
 #' adaptive module boundaries are identified using
 #' \code{\link[dynamicTreeCut]{cutreeDynamic}}.
 #'
-#' @param corData A symmetric numeric matrix ($N \times N$) containing pairwise
+#' @param corData A symmetric numeric matrix (N x N) containing pairwise
 #' correlation coefficients.
 #' @param minCSize An integer specifying the minimum module size (number of
 #' features per cluster). Default is 5.

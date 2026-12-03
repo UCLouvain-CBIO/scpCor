@@ -17,8 +17,8 @@
 #' features per cluster). Grid units with fewer features than `minCSize` are
 #' discarded. Default is 5.
 #' @param grid_size An integer or a 2-element numeric vector specifying the
-#' dimensions ($x \times y$) of the SOM grid. If a single integer is provided, a
-#' square grid (`grid_size` $\times$ `grid_size`) is constructed. Default is 5.
+#' dimensions of the SOM grid. If a single integer is provided, a
+#' square grid (`grid_size` x `grid_size`) is constructed. Default is 5.
 #'
 #' @return A named list where each element represents a SOM node/module ID and
 #' contains a vector of feature names assigned to it.

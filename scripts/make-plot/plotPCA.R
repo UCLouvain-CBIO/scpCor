@@ -60,7 +60,7 @@ plot_pca <- function(matrix, batch_col, data_name, preprocess){
 datasets <- c("leduc2022.rds", "specht2021.rds", "woo2022.rds", "khan2023.rds",
               "derks2021.rds", "schoof2021.rds", "krull2024.rds")
 data_names <- c("Leduc et al. (2022)", "Specht et al. (2021)",
-                "Woo et al. (2022)", "Khan et al. (2025)", "Derks et al. (2022)",
+                "Woo et al. (2022)", "Khan et al. (2025)", "Derks et al. (2023)",
                 "Schoof et al. (2021)", "Krull et al. (2024)")
 batch_cols <- c("lcbatch", "lcbatch", "Chip", "Set", "Instrument", "Plate", "Date")
 

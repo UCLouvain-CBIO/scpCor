@@ -85,7 +85,9 @@ To plot:
 
 `scripts/make-plot/plotTopMod.R` Figure 4.
 
-`scripts/make-plot/plotMissing.R` Figure 5.
+`scripts/make-plot/plotGOversions.R` Figure 5.
+
+`scripts/make-plot/plotMissing.R` Figure 6.
 
 `scripts/make-plot/plotPCA.R` supplementary figures 1.1-1.7
 
@@ -93,3 +95,6 @@ To plot:
 
 `scripts/make-plot/plotBatchEffects.R` supplementary figures 5.1-5.3
 
+### Data
+
+data folder can be downloaded from the [Zenodo archive]()

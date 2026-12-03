@@ -23,7 +23,6 @@
 #' @param sft_thr Soft threshold power used in adjacency calculations.
 #' Automatically determined if not provided.
 #' @param minCSize Minimum number of features in each cluster. Default is 5.
-#' @param method Clustering method to be used in hierarchical clustering.
 #'
 #' @return A list of clusters, where each cluster contains feature names.
 #'

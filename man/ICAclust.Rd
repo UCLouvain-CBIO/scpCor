@@ -31,12 +31,12 @@ modules of features using cutreeDynamic function by setting minimum cluster
 size.
 }
 \examples{
-# Create a 10x20 (features x samples) random matrix with NAs
+# Create a 10x20 (features x samples) random matrix
 set.seed(123)
 dataQuant <- matrix(runif(10 * 20), nrow = 10, ncol = 20)
+rownames(dataQuant) <- seq_len(nrow(dataQuant))
 
 # Perform clustering using ICAclust
-clusters <- ICAclust(dataQuant)
 
 }
 \references{

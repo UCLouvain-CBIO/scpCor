@@ -184,6 +184,9 @@ sce <- runGMF(
 plotReducedDim(sce, dimred = "GMF", colour_by = "Celltype")
 plotReducedDim(sce, dimred = "GMF", colour_by = "Instrument")
 
+## Save modeled data
+saveRDS(sce, paste0(dataDir, "derks2022_modelled.rds"))
+
 # Get the GMF results
 gmf <- attributes(reducedDim(sce, "GMF"))
 X <- gmf$X

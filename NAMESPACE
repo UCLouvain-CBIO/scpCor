@@ -19,25 +19,35 @@ export(spectralClust)
 export(wgcna)
 importClassesFrom(enrichit,enrichResult)
 importFrom(NCutYX,pwncut)
-importFrom(SNFtool,affinityMatrix)
-importFrom(SNFtool,dist2)
-importFrom(SNFtool,spectralClustering)
-importFrom(WGCNA,TOMdist)
-importFrom(WGCNA,TOMsimilarity)
-importFrom(WGCNA,adjacency)
-importFrom(WGCNA,pickSoftThreshold)
+importFrom(SNFtool,
+  affinityMatrix,
+  dist2,
+  spectralClustering
+)
+importFrom(WGCNA,
+  TOMdist,
+  TOMsimilarity,
+  adjacency,
+  pickSoftThreshold
+)
 importFrom(cluster,agnes)
 importFrom(dynamicTreeCut,cutreeDynamic)
 importFrom(fastICA,fastICA)
 importFrom(flashClust,flashClust)
-importFrom(kohonen,somgrid)
-importFrom(kohonen,supersom)
+importFrom(kohonen,
+  somgrid,
+  supersom
+)
 importFrom(magrittr,"%>%")
 importFrom(methods,new)
 importFrom(qvalue,qvalue)
-importFrom(stats,as.dist)
-importFrom(stats,as.hclust)
-importFrom(stats,cor)
-importFrom(stats,hclust)
-importFrom(stats,p.adjust)
-importFrom(stats,phyper)
+importFrom(stats,
+  as.dist,
+  as.hclust,
+  cor,
+  dist,
+  hclust,
+  p.adjust,
+  phyper,
+  quantile
+)

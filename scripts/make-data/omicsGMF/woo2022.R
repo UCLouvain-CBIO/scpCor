@@ -106,6 +106,9 @@ sce <- runGMF(
 plotReducedDim(sce, dimred = "GMF", colour_by = "Treatment")
 plotReducedDim(sce, dimred = "GMF", colour_by = "Chip")
 
+## Save modeled data
+saveRDS(sce, paste0(dataDir, "woo2022_modelled.rds"))
+
 # Get the GMF results
 gmf <- attributes(reducedDim(sce, "GMF"))
 X <- gmf$X

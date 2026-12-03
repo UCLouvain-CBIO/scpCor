@@ -4,11 +4,17 @@
 \alias{enrichParallel}
 \title{GO Enrichment Analysis Wrapper for Protein Modules}
 \usage{
-enrichParallel(module, DATA, pvalueCutoff = 0.01)
+enrichParallel(module, DATA, universe, pvalueCutoff = 0.01)
 }
 \arguments{
 \item{module}{A character vector of gene identifiers representing a module
 or gene cluster to test for enrichment.}
+
+\item{DATA}{A list-like object containing GO annotation mappings
+(e.g. \code{EXTID2PATHID}, \code{PATHID2EXTID}, and \code{PATHID2NAME}).}
+
+\item{universe}{Optional character vector of background proteins to use for
+enrichment. If missing, defaults to all genes in \code{GO_DATA}.}
 
 \item{pvalueCutoff}{Numeric; significance threshold for enrichment p-values.
 Default is \code{0.01}.}

@@ -77,54 +77,54 @@ for (data_name in c("shared", data_names)) {
     )
   # Lock in the order of the terms so ggplot doesn't re-sort them alphabetically
   df$Term <- factor(df$Term, levels = df$Term)
-  if (data_name == "shared") title <- "a) Shared Annotations"
+  if (data_name == "shared") title <- "Shared Annotations"
   if (startsWith(data_name, "derks2021")) {
     if (endsWith(data_name, "mela")) {
-      title <- "b) Derks et. al., (2021), Melanoma"
+      title <- "Derks et al. (2023), Melanoma"
     } else {
-      title <- "c) Derks et. al., (2021), U937"
+      title <- "Derks et al. (2023), U937"
     }
   }
   if (startsWith(data_name, "khan2023")) {
     if (endsWith(data_name, "day0")) {
-      title <- "d) Khan et. al., (2023), Control"
+      title <- "Khan et al. (2025), Control"
     } else {
-      title <- "e) Khan et. al., (2023), TGFB"
+      title <- "Khan et al. (2025), TGFB"
     }
   }
   if (startsWith(data_name, "krull2024")) {
     if (endsWith(data_name, "control")) {
-      title <- "f) Krull et. al., (2024), Control"
+      title <- "Krull et al. (2024), Control"
     } else {
-      title <- "g) Krull et. al., (2024), IFNy"
+      title <- "Krull et al. (2024), IFNy"
     }
   }
   if (startsWith(data_name, "leduc2022")) {
     if (endsWith(data_name, "mela")) {
-      title <- "h) Leduc et. al., (2022), Melanoma"
+      title <- "Leduc et al. (2022), Melanoma"
     } else {
-      title <- "k) Leduc et. al., (2022), Monocyte"
+      title <- "Leduc et al. (2022), Monocyte"
     }
   }
   if (startsWith(data_name, "schoof2021")) {
     if (endsWith(data_name, "cdPos")) {
-      title <- "l) Schoof et. al., (2021), CD38 +"
+      title <- "Schoof et al. (2021), CD38 +"
     } else {
-      title <- "m) Schoof et. al., (2021), LSC"
+      title <- "Schoof et al. (2021), LSC"
     }
   }
   if (startsWith(data_name, "specht2021")) {
     if (endsWith(data_name, "mono")) {
-      title <- "s) Specht et. al., (2021), Monocyte"
+      title <- "Specht et al. (2021), Monocyte"
     } else {
-      title <- "r) Specht et. al., (2021), Macrophage"
+      title <- "Specht et al. (2021), Macrophage"
     }
   }
   if (startsWith(data_name, "woo2022")) {
     if (endsWith(data_name, "control")) {
-      title <- "n) Woo et. al., (2022), Control"
+      title <- "Woo et al. (2022), Control"
     } else {
-      title <- "p) Woo et. al., (2022), LPS"
+      title <- "Woo et al. (2022), LPS"
     }
   }
   p <- ggplot(df, aes(x = Frequency, y = Term)) +
@@ -145,6 +145,7 @@ for (data_name in c("shared", data_names)) {
 # Combine all plots in the list into a 3-column grid
 combined_plot <- wrap_plots(plot_list, ncol = 3) +
   plot_annotation(
+    tag_levels = "A",
     title = "Annotations of Best Module Sets",
     theme = theme(plot.title = element_text(size = 16, face = "bold", hjust = 0.5))
   )
