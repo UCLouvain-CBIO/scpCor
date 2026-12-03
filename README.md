@@ -16,11 +16,11 @@ analysis. Every script starts with `roxygen2::roxygenise()` followed by
 ```r
 install.packages("BiocManager")
 pkgs = c("roxygen2", "QFeatures", "scp", "scpdata", 
-    "ggplot2", "ggpubr", "grid", "rsvg", "scater", "patchwork", "RColorBrewer", 
-    "tidyverse", "purrr", "reshape2", "tibble", "Hmisc", "BiocParallel", 
-    "parallel", "sgdGMF", "fullRankMatrix", "omicsGMF", "DelayedArray", "DOSE", 
+    "ggplot2", "ggpubr", "rsvg", "scater", "patchwork", "RColorBrewer", 
+    "tidyverse", "reshape2", "Hmisc", "BiocParallel", "enrichit", "qvalue", 
+    "sgdGMF", "fullRankMatrix", "omicsGMF", "DelayedArray", "DOSE", 
     "affy", "impute", "dynamicTreeCut", "fastICA", "flashClust", "FlowSOM", 
-    "ica", "kohonen", "pcaMethods", "WGCNA")
+    "ica", "kohonen", "pcaMethods", "WGCNA", "NCutYX", "SNFtool")
 BiocManager::install(pkgs)
 ```
 
