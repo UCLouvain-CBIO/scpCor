@@ -81,62 +81,71 @@
 <span>    <span class="st">"affy"</span>, <span class="st">"impute"</span>, <span class="st">"dynamicTreeCut"</span>, <span class="st">"fastICA"</span>, <span class="st">"flashClust"</span>, <span class="st">"FlowSOM"</span>,</span>
 <span>    <span class="st">"ica"</span>, <span class="st">"kohonen"</span>, <span class="st">"pcaMethods"</span>, <span class="st">"WGCNA"</span>, <span class="st">"NCutYX"</span>, <span class="st">"SNFtool"</span><span class="op">)</span></span>
 <span><span class="fu">BiocManager</span><span class="fu">::</span><span class="fu">install</span><span class="op">(</span><span class="va">pkgs</span><span class="op">)</span></span></code></pre></div>
-<p><code>data/</code> folder is provided separately: <a href="link-to-be-added">data</a>. All data are listed below already pre-computed, so it can be directly jumped to any further step.</p>
+</div>
+<div class="section level3">
+<h3 id="data-archive">Data archive<a class="anchor" aria-label="anchor" href="#data-archive"></a>
+</h3>
+<p>The <code>data/</code> folder is provided separately as a <a href="">Zenodo archive</a>. All data are listed below already pre-computed, so it can be directly jumped to any further step.</p>
 </div>
 <div class="section level3">
 <h3 id="data-pre-processing">Data Pre-processing<a class="anchor" aria-label="anchor" href="#data-pre-processing"></a>
 </h3>
 <ul>
-<li>scplainer pre-processing scripts are in <code>scripts/make-data/scplainer/</code>
+<li>scplainer pre-processing scripts are in <a href="https://github.com/UCLouvain-CBIO/scpCor/tree/main/scripts/make-data/scplainer" class="external-link">scripts/make-data/scplainer/</a>
 </li>
-<li>omicsGMF pre-processing scripts are in <code>scripts/make-data/omicsGMF/</code>
+<li>omicsGMF pre-processing scripts are in <a href="scripts/make-data/omicsGMF/">https://github.com/UCLouvain-CBIO/scpCor/tree/main/scripts/make-data/omicsGMF</a>
 </li>
-<li>To combine all pre-processing strategies and calculate correlation matrices, run scripts <code>scripts/make-data/prepare_&lt;data_name&gt;.R</code>.</li>
+<li>To combine all pre-processing strategies and calculate correlation matrices, run indivudial scripts <a href="https://github.com/UCLouvain-CBIO/scpCor/tree/main/scripts/make-data" class="external-link">scripts/make-data/prepare_<data_name>.R</data_name></a>.</li>
 </ul>
-<p>Output files for the <code>prepare_&lt;data_name&gt;.R</code> scripts are in the <code>data/input/</code> folder. These objects contain list of differently pre-processed data together with calculated correlation matrices.</p>
+<p>Output files for the <code>prepare_&lt;data_name&gt;.R</code> scripts are in the <code>data/input/</code> folder (see the ‘Data archive’ section above). These objects contain list of differently pre-processed data together with calculated correlation matrices.</p>
 </div>
 <div class="section level3">
 <h3 id="detect-protein-modules">Detect Protein Modules<a class="anchor" aria-label="anchor" href="#detect-protein-modules"></a>
 </h3>
-<p><code>scripts/detectModules.R</code> script loop through each dataset (cell type/treatment), pre-processing strategy, module detection method, and parameter. It generates module sets together with enrichment of modules across KEGG Pathways and GO Annotations. All module sets and enrichment results are stored in <code>data/modules/</code> as lists.</p>
+<p><a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/detectModules.R" class="external-link">scripts/detectModules.R</a> script loop through each dataset (cell type/treatment), pre-processing strategy, module detection method, and parameter. It generates module sets together with enrichment of modules across KEGG Pathways and GO Annotations. All module sets and enrichment results are stored in <code>data/modules/</code> as lists (see the ‘Data archive’ section above).</p>
 </div>
 <div class="section level3">
 <h3 id="generate-random-module-sets">Generate Random Module Sets<a class="anchor" aria-label="anchor" href="#generate-random-module-sets"></a>
 </h3>
-<p><code>scripts/generateRandom.R</code> generate 200 matching random module sets for each module set in the previous step. Here “matching”” refers to comparable number of annotation per protein in random modules. For example, a module with proteins that having high number of annotations, have a matching random module with proteins that having high number of annotations. Random modules are stored in <code>data/modules/random_&lt;annotation_database_name&gt;/</code>, numbers at the end indicate maximum term/pathway size to filter out broad terms.</p>
+<p><a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/generateRandom.R" class="external-link">scripts/generateRandom.R</a> generate 200 matching random module sets for each module set in the previous step. Here “matching”” refers to comparable number of annotation per protein in random modules. For example, a module with proteins that having high number of annotations, have a matching random module with proteins that having high number of annotations. Random modules are stored in <code>data/modules/random_&lt;annotation_database_name&gt;/</code>, numbers at the end indicate maximum term/pathway size to filter out broad terms.</p>
 </div>
 <div class="section level3">
 <h3 id="calculate-jaccard-index-for-module-set-inconsistency">Calculate Jaccard Index for Module Set Inconsistency<a class="anchor" aria-label="anchor" href="#calculate-jaccard-index-for-module-set-inconsistency"></a>
 </h3>
-<p><code>scripts/calculateConsistency.R</code> quantifies how similar detected module sets are when (a) the pre-processing strategy, (b) the module detection method, or (c) the parameters are changed. Results are stored in <code>data/consistency_kegg.rds</code>.</p>
+<p><a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/calculateConsistency.R" class="external-link">scripts/calculateConsistency.R</a> quantifies how similar detected module sets are when (a) the pre-processing strategy, (b) the module detection method, or (c) the parameters are changed. Results are stored in <code>data/consistency_kegg.rds</code> (see the ‘Data archive’ section above).</p>
 </div>
 <div class="section level3">
 <h3 id="calculate-biological-coherence-bhi-of-module-sets">Calculate Biological Coherence (BHI) of Module Sets<a class="anchor" aria-label="anchor" href="#calculate-biological-coherence-bhi-of-module-sets"></a>
 </h3>
-<p><code>scripts/calculateBHI.R</code> calculates BHI for each module set and also for matching random module sets. Then, raw BHI values, z-score and related statistics are stored as a dataframe in <code>data/benchmark/&lt;annotation_database_name&gt;.rds</code></p>
+<p><a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/calculateBHI.R" class="external-link">scripts/calculateBHI.R</a> calculates BHI for each module set and also for matching random module sets. Then, raw BHI values, z-score and related statistics are stored as a dataframe in <code>data/benchmark/&lt;annotation_database_name&gt;.rds</code> (see the ‘Data archive’ section above).</p>
 </div>
 <div class="section level3">
 <h3 id="rank-module-sets-by-bhi-and-z-score">Rank Module Sets by BHI and Z-score<a class="anchor" aria-label="anchor" href="#rank-module-sets-by-bhi-and-z-score"></a>
 </h3>
-<p><code>scripts/rankModules.R</code> filter and rank module sets by BHI and z-score. Results stored in <code>data/all_benchmark.rds</code>.</p>
+<p><a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/rankModules.R" class="external-link">scripts/rankModules.R</a> filter and rank module sets by BHI and z-score. Results stored in <code>data/all_benchmark.rds</code> (see the ‘Data archive’ section above).</p>
 </div>
 <div class="section level3">
 <h3 id="make-figures">Make Figures<a class="anchor" aria-label="anchor" href="#make-figures"></a>
 </h3>
 <p>To plot:</p>
-<p><code>scripts/make-plot/plotConsistency.R</code> Figure 2 and supplementary figure 2.</p>
-<p><code>scripts/make-plot/plotBenchmark.R</code> Figure 3 and supplementary figures 3.1-3.28</p>
-<p><code>scripts/make-plot/plotTopMod.R</code> Figure 4.</p>
-<p><code>scripts/make-plot/plotGOversions.R</code> Figure 5.</p>
-<p><code>scripts/make-plot/plotMissing.R</code> Figure 6.</p>
-<p><code>scripts/make-plot/plotPCA.R</code> supplementary figures 1.1-1.7</p>
-<p><code>scripts/make-plot/plotTopModEnrich.R</code> supplementary figures 4.1-4.56</p>
-<p><code>scripts/make-plot/plotBatchEffects.R</code> supplementary figures 5.1-5.3</p>
-</div>
-<div class="section level3">
-<h3 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
-</h3>
-<p>data folder can be downloaded from the <a href="">Zenodo archive</a></p>
+<ul>
+<li>
+<a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/make-plot/plotConsistency.R" class="external-link">scripts/make-plot/plotConsistency.R</a> Figure 2 and supplementary figure 2.</li>
+<li>
+<a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/make-plot/plotBenchmark.R" class="external-link">scripts/make-plot/plotBenchmark.R</a> Figure 3 and supplementary figures 3.1-3.28</li>
+<li>
+<a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/make-plot/plotTopMod.R" class="external-link">scripts/make-plot/plotTopMod.R</a> Figure 4.</li>
+<li>
+<a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/make-plot/plotGOversions.R" class="external-link">scripts/make-plot/plotGOversions.R</a> Figure 5.</li>
+<li>
+<a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/make-plot/plotMissing.R" class="external-link">scripts/make-plot/plotMissing.R</a> Figure 6.</li>
+<li>
+<a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/make-plot/plotPCA.R" class="external-link">scripts/make-plot/plotPCA.R</a> supplementary figures 1.1-1.7</li>
+<li>
+<a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/make-plot/plotTopModEnrich.R" class="external-link">scripts/make-plot/plotTopModEnrich.R</a> supplementary figures 4.1-4.56</li>
+<li>
+<a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/make-plot/plotBatchEffects.R" class="external-link">scripts/make-plot/plotBatchEffects.R</a> supplementary figures 5.1-5.3</li>
+</ul>
 </div>
 </div>
 </div>
