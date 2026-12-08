@@ -5,7 +5,7 @@
 The repository contains scripts to reproduce the results of the
 [article](link-to-be-added).
 
-> Protein Module Detection Analysis in Single-Cell Proteomics
+> Protein Module Detection Analysis in Single-Cell Proteomics (2026),
 > Enes Sefa Ayar and Laurent Gatto
 
 It is structured as an R package to maintain clear documentation for the
