@@ -32,14 +32,12 @@
 #' otherwise, `NULL` if a complete matrix cannot be obtained.
 #'
 #' @examples
-#' \dontrun{
 #' # Example data
 #' set.seed(123)
 #' mat <- matrix(rnorm(100), nrow = 10)
 #' mat[sample(length(mat), 5)] <- NA  # introduce some missing values
 #'
 #' cor_matrix <- compCor(mat, method = "pearson", pNA = 0.8)
-#' }
 #'
 #' @export
 #'

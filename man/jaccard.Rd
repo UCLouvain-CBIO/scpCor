@@ -21,9 +21,7 @@ defined as the size of the intersection divided by the size of the union:
 \deqn{JI(A, B) = |A \cap B| / |A \cup B|}
 }
 \examples{
-\dontrun{
-jaccard(c("A", "B", "C"), c("B", "C", "D"))  # returns 0.5
+#' jaccard(c("A", "B", "C"), c("B", "C", "D"))  # returns 0.5
 jaccard(1:5, 4:8)                            # returns 0.2857143
-}
 
 }

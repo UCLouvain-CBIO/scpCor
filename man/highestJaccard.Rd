@@ -31,12 +31,10 @@ the smaller of the two sets.
 If either input list is empty, the function returns \code{NA}.
 }
 \examples{
-\dontrun{
 # Example module lists
 modules1 <- list(c("A", "B", "C"), c("D", "E"))
 modules2 <- list(c("A", "C", "F"), c("D", "G", "H"))
 
 highestJaccard(modules1, modules2)
-}
 
 }

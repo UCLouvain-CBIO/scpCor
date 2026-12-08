@@ -23,16 +23,13 @@
 #' The length of the output equals the number of modules in the smaller list.
 #'
 #' @examples
-#' \dontrun{
 #' # Example module lists
 #' modules1 <- list(c("A", "B", "C"), c("D", "E"))
 #' modules2 <- list(c("A", "C", "F"), c("D", "G", "H"))
 #'
 #' highestJaccard(modules1, modules2)
-#' }
 #'
 #' @export
-#'
 
 highestJaccard <- function(modules1, modules2) {
   if (length(modules1) == 0 | length(modules2) == 0) return (NA)
