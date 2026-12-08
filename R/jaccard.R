@@ -3,7 +3,7 @@
 #' @description
 #' Calculates the Jaccard Index (similarity coefficient) between two vectors,
 #' defined as the size of the intersection divided by the size of the union:
-#' \deqn{JI(A, B) = |A ∩ B| / |A ∪ B|}
+#' \deqn{JI(A, B) = |A \cap B| / |A \cup B|}
 #'
 #' @param a A vector representing the first set of elements.
 #' @param b A vector representing the second set of elements.

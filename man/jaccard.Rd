@@ -18,7 +18,7 @@ between \code{a} and \code{b}. Returns 0 if the sets are disjoint.
 \description{
 Calculates the Jaccard Index (similarity coefficient) between two vectors,
 defined as the size of the intersection divided by the size of the union:
-\deqn{JI(A, B) = |A ∩ B| / |A ∪ B|}
+\deqn{JI(A, B) = |A \cap B| / |A \cup B|}
 }
 \examples{
 \dontrun{
