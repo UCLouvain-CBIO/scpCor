@@ -5,3 +5,4 @@
 *.Rproj
 archive
 data
+scripts/test.R
