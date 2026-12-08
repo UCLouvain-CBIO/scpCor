@@ -1,13 +1,15 @@
-
 # Evaluation of Protein Module Detection in Single Cell Proteomics
 
 ## Overview
 
-The repository contains scripts to reproduce the results of the 
-[article](link-to-be-added). 
+The repository contains scripts to reproduce the results of the
+[article](link-to-be-added).
 
-It is structured as an R package to maintain clear documentation for the 
-analysis. Every script starts with `roxygen2::roxygenise()` followed by 
+> Protein Module Detection Analysis in Single-Cell Proteomics
+> Enes Sefa Ayar and Laurent Gatto
+
+It is structured as an R package to maintain clear documentation for the
+analysis. Every script starts with `roxygen2::roxygenise()` followed by
 `library(scpCor)`, so the functions in `R/` loaded before running scripts.
 
 ## Reproducing the Full Analysis
@@ -15,33 +17,33 @@ analysis. Every script starts with `roxygen2::roxygenise()` followed by
 ### Required Packages
 ```r
 install.packages("BiocManager")
-pkgs = c("roxygen2", "QFeatures", "scp", "scpdata", 
-    "ggplot2", "ggpubr", "rsvg", "scater", "patchwork", "RColorBrewer", 
-    "tidyverse", "reshape2", "Hmisc", "BiocParallel", "enrichit", "qvalue", 
-    "sgdGMF", "fullRankMatrix", "omicsGMF", "DelayedArray", "DOSE", 
-    "affy", "impute", "dynamicTreeCut", "fastICA", "flashClust", "FlowSOM", 
+pkgs = c("roxygen2", "QFeatures", "scp", "scpdata",
+    "ggplot2", "ggpubr", "rsvg", "scater", "patchwork", "RColorBrewer",
+    "tidyverse", "reshape2", "Hmisc", "BiocParallel", "enrichit", "qvalue",
+    "sgdGMF", "fullRankMatrix", "omicsGMF", "DelayedArray", "DOSE",
+    "affy", "impute", "dynamicTreeCut", "fastICA", "flashClust", "FlowSOM",
     "ica", "kohonen", "pcaMethods", "WGCNA", "NCutYX", "SNFtool")
 BiocManager::install(pkgs)
 ```
 
 `data/` folder is provided separately: [data](<link-to-be-added>). All data are
-listed below already pre-computed, so it can be directly jumped to any further 
+listed below already pre-computed, so it can be directly jumped to any further
 step.
 
 ### Data Pre-processing
 
-- scplainer pre-processing scripts are in `scripts/make-data/scplainer/` 
-- omicsGMF pre-processing scripts are in `scripts/make-data/omicsGMF/` 
-- To combine all pre-processing strategies and calculate correlation matrices, 
+- scplainer pre-processing scripts are in `scripts/make-data/scplainer/`
+- omicsGMF pre-processing scripts are in `scripts/make-data/omicsGMF/`
+- To combine all pre-processing strategies and calculate correlation matrices,
 run scripts `scripts/make-data/prepare_<data_name>.R`.
 
-Output files for the `prepare_<data_name>.R` scripts are in the `data/input/` 
-folder. These objects contain list of differently pre-processed data together 
+Output files for the `prepare_<data_name>.R` scripts are in the `data/input/`
+folder. These objects contain list of differently pre-processed data together
 with calculated correlation matrices.
 
 ### Detect Protein Modules
 
-`scripts/detectModules.R` script loop through each dataset 
+`scripts/detectModules.R` script loop through each dataset
 (cell type/treatment), pre-processing strategy, module detection method, and
 parameter. It generates module sets together with enrichment of modules across
 KEGG Pathways and GO Annotations. All module sets and enrichment results are
@@ -49,25 +51,25 @@ stored in `data/modules/` as lists.
 
 ### Generate Random Module Sets
 
-`scripts/generateRandom.R` generate 200 matching random module sets for each 
-module set in the previous step. Here "matching"" refers to comparable number of 
-annotation per protein in random modules. For example, a module with proteins 
-that having high number of annotations, have a matching random module with 
-proteins that having high number of annotations. Random modules are stored in 
-`data/modules/random_<annotation_database_name>/`, numbers at the end indicate 
+`scripts/generateRandom.R` generate 200 matching random module sets for each
+module set in the previous step. Here "matching"" refers to comparable number of
+annotation per protein in random modules. For example, a module with proteins
+that having high number of annotations, have a matching random module with
+proteins that having high number of annotations. Random modules are stored in
+`data/modules/random_<annotation_database_name>/`, numbers at the end indicate
 maximum term/pathway size to filter out broad terms.
 
 ### Calculate Jaccard Index for Module Set Inconsistency
 
 `scripts/calculateConsistency.R` quantifies how similar detected module sets are
-when (a) the pre-processing strategy, (b) the module detection method, or (c) 
+when (a) the pre-processing strategy, (b) the module detection method, or (c)
 the parameters are changed. Results are stored in `data/consistency_kegg.rds`.
 
 ### Calculate Biological Coherence (BHI) of Module Sets
 
-`scripts/calculateBHI.R` calculates BHI for each module set and also for 
-matching random module sets. Then, raw BHI values, z-score and related 
-statistics are stored as a dataframe in 
+`scripts/calculateBHI.R` calculates BHI for each module set and also for
+matching random module sets. Then, raw BHI values, z-score and related
+statistics are stored as a dataframe in
 `data/benchmark/<annotation_database_name>.rds`
 
 ### Rank Module Sets by BHI and Z-score

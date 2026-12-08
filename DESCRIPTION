@@ -30,7 +30,7 @@ Imports:
     methods,
     qvalue,
     stats
-License: GPL-2
+License: GPL-3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1
