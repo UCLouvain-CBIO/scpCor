@@ -2,10 +2,15 @@ Package: scpCor
 Type: Package
 Title: Correlation Analysis for Single Cell Proteomics
 Version: 0.1.0
-Authors@R: person(given = c("Enes", "Sefa"),
+Authors@R: c(person(given = c("Enes", "Sefa"),
                     family = "Ayar",
                     role = c("aut", "cre"),
-                    email = "enes.ayar@uclouvain.be")
+                    email = "enes.ayar@uclouvain.be"),
+             person(given = "Laurent",
+                    family ="Gatto",
+                    email = "laurent.gatto@uclouvain.be",
+                    comment = c(ORCID = "0000-0002-1520-2268"),
+                    role = "aut"))
 Maintainer: Enes Sefa Ayar <enes.ayar@uclouvain.be>
 Description: Provides functions to detect and evaluate correlated protein
     modules in single-cell proteomics data. Includes wrappers around several
