@@ -1,0 +1,24 @@
+<urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
+<url><loc>/404.html</loc></url>
+<url><loc>/authors.html</loc></url>
+<url><loc>/index.html</loc></url>
+<url><loc>/reference/ICAclust.html</loc></url>
+<url><loc>/reference/PWNCut.html</loc></url>
+<url><loc>/reference/agglomerative.html</loc></url>
+<url><loc>/reference/bhi.html</loc></url>
+<url><loc>/reference/compCor.html</loc></url>
+<url><loc>/reference/diffcoex.html</loc></url>
+<url><loc>/reference/enrichGOlight.html</loc></url>
+<url><loc>/reference/enrichParallel.html</loc></url>
+<url><loc>/reference/hierarchical.html</loc></url>
+<url><loc>/reference/highestJaccard.html</loc></url>
+<url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/jaccard.html</loc></url>
+<url><loc>/reference/moduleDetectionMethods.html</loc></url>
+<url><loc>/reference/prepareGO.html</loc></url>
+<url><loc>/reference/slavov.html</loc></url>
+<url><loc>/reference/som.html</loc></url>
+<url><loc>/reference/spectralClust.html</loc></url>
+<url><loc>/reference/wgcna.html</loc></url>
+</urlset>
+
