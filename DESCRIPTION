@@ -5,6 +5,7 @@ Version: 0.1.0
 Authors@R: c(person(given = c("Enes", "Sefa"),
                     family = "Ayar",
                     role = c("aut", "cre"),
+                    comment = c(ORCID = "0000-0001-8881-9800"),
                     email = "enes.ayar@uclouvain.be"),
              person(given = "Laurent",
                     family ="Gatto",
