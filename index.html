@@ -61,17 +61,20 @@
 <div class="section level3">
 <h3 id="required-packages">Required Packages<a class="anchor" aria-label="anchor" href="#required-packages"></a>
 </h3>
+<p>These are all packages that are needed for the package, including those to reproduce the accompanying scripts detailed below:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"BiocManager"</span><span class="op">)</span></span>
-<span><span class="va">pkgs</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"roxygen2"</span>, <span class="st">"QFeatures"</span>, <span class="st">"scp"</span>, <span class="st">"scpdata"</span>, <span class="st">"data.table"</span>, <span class="st">"tibble"</span>,</span>
-<span>    <span class="st">"ggplot2"</span>, <span class="st">"ggpubr"</span>, <span class="st">"rsvg"</span>, <span class="st">"scater"</span>, <span class="st">"patchwork"</span>, <span class="st">"RColorBrewer"</span>,</span>
-<span>    <span class="st">"tidyverse"</span>, <span class="st">"reshape2"</span>, <span class="st">"Hmisc"</span>, <span class="st">"BiocParallel"</span>, <span class="st">"enrichit"</span>, <span class="st">"qvalue"</span>,</span>
-<span>    <span class="st">"sgdGMF"</span>, <span class="st">"fullRankMatrix"</span>, <span class="st">"omicsGMF"</span>, <span class="st">"DelayedArray"</span>, <span class="st">"DOSE"</span>,</span>
-<span>    <span class="st">"affy"</span>, <span class="st">"impute"</span>, <span class="st">"dynamicTreeCut"</span>, <span class="st">"fastICA"</span>, <span class="st">"flashClust"</span>, <span class="st">"FlowSOM"</span>,</span>
-<span>    <span class="st">"ica"</span>, <span class="st">"kohonen"</span>, <span class="st">"pcaMethods"</span>, <span class="st">"WGCNA"</span>, <span class="st">"NCutYX"</span>, <span class="st">"SNFtool"</span>, <span class="st">"clusterSim"</span>, </span>
-<span>    <span class="st">"SingleCellExperiment"</span>, <span class="st">"mclust"</span>, <span class="st">"purrr"</span>, <span class="st">"scales"</span>, <span class="st">"GO.db"</span>, <span class="st">"igraph"</span>, </span>
-<span>    <span class="st">"org.Hs.eg.db"</span>, <span class="st">"org.Mm.eg.db"</span>, <span class="st">"RSpectra"</span>, <span class="st">"BiocSingular"</span>, <span class="st">"clValid"</span>, </span>
-<span>    <span class="st">"magrittr"</span>, <span class="st">"cluster"</span>, <span class="st">"methods"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></span><span class="op">(</span><span class="st"><a href="https://bioconductor.github.io/BiocManager/" class="external-link">"BiocManager"</a></span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"BiocManager"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">pkgs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"NCutYX"</span>, <span class="st">"SNFtool"</span>, <span class="st">"WGCNA"</span>, <span class="st">"dynamicTreeCut"</span>, <span class="st">"enrichit"</span>, <span class="st">"fastICA"</span>,</span>
+<span>          <span class="st">"flashClust"</span>, <span class="st">"kohonen"</span>, <span class="st">"magrittr"</span>, <span class="st">"qvalue"</span>, <span class="st">"enrichit"</span>, <span class="st">"cluster"</span>,</span>
+<span>          <span class="st">"methods"</span>, <span class="st">"BiocParallel"</span>, <span class="st">"DOSE"</span>, <span class="st">"DelayedArray"</span>, <span class="st">"FlowSOM"</span>, <span class="st">"GO.db"</span>,</span>
+<span>          <span class="st">"Hmisc"</span>, <span class="st">"QFeatures"</span>, <span class="st">"scp"</span>, <span class="st">"scpdata"</span>, <span class="st">"RColorBrewer"</span>, <span class="st">"RSpectra"</span>,</span>
+<span>          <span class="st">"SingleCellExperiment"</span>, <span class="st">"scater"</span>, <span class="st">"affy"</span>, <span class="st">"clValid"</span>, <span class="st">"clusterSim"</span>,</span>
+<span>          <span class="st">"data.table"</span>, <span class="st">"fullRankMatrix"</span>, <span class="st">"ggplot2"</span>, <span class="st">"ggpubr"</span>, <span class="st">"ica"</span>, <span class="st">"igraph"</span>,</span>
+<span>          <span class="st">"impute"</span>, <span class="st">"mclust"</span>, <span class="st">"omicsGMF"</span>, <span class="st">"sgdGMF"</span>, <span class="st">"org.Hs.eg.db"</span>, <span class="st">"org.Mm.eg.db"</span>,</span>
+<span>          <span class="st">"patchwork"</span>, <span class="st">"pcaMethods"</span>, <span class="st">"purrr"</span>, <span class="st">"reshape2"</span>, <span class="st">"roxygen2"</span>, <span class="st">"rsvg"</span>,</span>
+<span>          <span class="st">"scales"</span>, <span class="st">"tidyverse"</span>, <span class="st">"tibble"</span><span class="op">)</span></span>
 <span><span class="fu">BiocManager</span><span class="fu">::</span><span class="fu"><a href="https://bioconductor.github.io/BiocManager/reference/install.html" class="external-link">install</a></span><span class="op">(</span><span class="va">pkgs</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">

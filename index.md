@@ -18,18 +18,23 @@ the functions in `R/` loaded before running scripts.
 
 ### Required Packages
 
+These are all packages that are needed for the package, including those
+to reproduce the accompanying scripts detailed below:
+
 ``` r
 
-install.packages("BiocManager")
-pkgs = c("roxygen2", "QFeatures", "scp", "scpdata", "data.table", "tibble",
-    "ggplot2", "ggpubr", "rsvg", "scater", "patchwork", "RColorBrewer",
-    "tidyverse", "reshape2", "Hmisc", "BiocParallel", "enrichit", "qvalue",
-    "sgdGMF", "fullRankMatrix", "omicsGMF", "DelayedArray", "DOSE",
-    "affy", "impute", "dynamicTreeCut", "fastICA", "flashClust", "FlowSOM",
-    "ica", "kohonen", "pcaMethods", "WGCNA", "NCutYX", "SNFtool", "clusterSim", 
-    "SingleCellExperiment", "mclust", "purrr", "scales", "GO.db", "igraph", 
-    "org.Hs.eg.db", "org.Mm.eg.db", "RSpectra", "BiocSingular", "clValid", 
-    "magrittr", "cluster", "methods")
+if (!require("BiocManager"))
+    install.packages("BiocManager")
+
+pkgs <- c("NCutYX", "SNFtool", "WGCNA", "dynamicTreeCut", "enrichit", "fastICA",
+          "flashClust", "kohonen", "magrittr", "qvalue", "enrichit", "cluster",
+          "methods", "BiocParallel", "DOSE", "DelayedArray", "FlowSOM", "GO.db",
+          "Hmisc", "QFeatures", "scp", "scpdata", "RColorBrewer", "RSpectra",
+          "SingleCellExperiment", "scater", "affy", "clValid", "clusterSim",
+          "data.table", "fullRankMatrix", "ggplot2", "ggpubr", "ica", "igraph",
+          "impute", "mclust", "omicsGMF", "sgdGMF", "org.Hs.eg.db", "org.Mm.eg.db",
+          "patchwork", "pcaMethods", "purrr", "reshape2", "roxygen2", "rsvg",
+          "scales", "tidyverse", "tibble")
 BiocManager::install(pkgs)
 ```
 
