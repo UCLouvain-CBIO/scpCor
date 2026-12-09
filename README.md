@@ -32,8 +32,9 @@ BiocManager::install(pkgs)
 
 ### Data archive
 
-The `data/` folder is provided separately as a [Zenodo archive](). All
-data listed below already pre-computed.
+The `data/` folder is provided separately as a 
+[Zenodo archive](https://zenodo.org/records/25014154). All data listed below 
+already pre-computed.
 
 ### Data Pre-processing
 
