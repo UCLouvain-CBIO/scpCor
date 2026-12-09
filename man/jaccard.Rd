@@ -22,6 +22,6 @@ defined as the size of the intersection divided by the size of the union:
 }
 \examples{
 #' jaccard(c("A", "B", "C"), c("B", "C", "D"))  # returns 0.5
-jaccard(1:5, 4:8)                            # returns 0.2857143
+jaccard(1:5, 4:8) # returns 0.25
 
 }
