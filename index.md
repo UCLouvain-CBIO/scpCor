@@ -29,7 +29,7 @@ pkgs = c("roxygen2", "QFeatures", "scp", "scpdata", "data.table", "tibble",
     "ica", "kohonen", "pcaMethods", "WGCNA", "NCutYX", "SNFtool", "clusterSim", 
     "SingleCellExperiment", "mclust", "purrr", "scales", "GO.db", "igraph", 
     "org.Hs.eg.db", "org.Mm.eg.db", "RSpectra", "BiocSingular", "clValid", 
-    "magrittr")
+    "magrittr", "cluster", "methods")
 BiocManager::install(pkgs)
 ```
 
