@@ -70,7 +70,9 @@ Imports:
     org.Hs.eg.db,
     org.Mm.eg.db, 
     RSpectra,
-    clValid
+    clValid,
+    cluster,
+    methods
 License: GPL-3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
