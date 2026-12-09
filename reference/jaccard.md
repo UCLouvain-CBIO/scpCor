@@ -29,6 +29,6 @@ between `a` and `b`. Returns 0 if the sets are disjoint.
 
 ``` r
 #' jaccard(c("A", "B", "C"), c("B", "C", "D"))  # returns 0.5
-jaccard(1:5, 4:8)                            # returns 0.2857143
+jaccard(1:5, 4:8) # returns 0.25
 #> [1] 0.25
 ```

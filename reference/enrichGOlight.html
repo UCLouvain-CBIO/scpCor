@@ -46,10 +46,10 @@ using a pre-processed <code>GO_DATA</code> object. This is a faster version of
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">enrichGOlight</span><span class="op">(</span></span>
 <span>  <span class="va">gene</span>,</span>
 <span>  <span class="va">GO_DATA</span>,</span>
+<span>  <span class="va">universe</span>,</span>
 <span>  ont <span class="op">=</span> <span class="st">"ALL"</span>,</span>
 <span>  pvalueCutoff <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  pAdjustMethod <span class="op">=</span> <span class="st">"BH"</span>,</span>
-<span>  <span class="va">universe</span>,</span>
 <span>  qvalueCutoff <span class="op">=</span> <span class="fl">0.2</span>,</span>
 <span>  minGSSize <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  maxGSSize <span class="op">=</span> <span class="fl">500</span>,</span>
@@ -71,6 +71,11 @@ using a pre-processed <code>GO_DATA</code> object. This is a faster version of
 (e.g. <code>EXTID2PATHID</code>, <code>PATHID2EXTID</code>, and <code>PATHID2NAME</code>).</p></dd>
 
 
+<dt id="arg-universe">universe<a class="anchor" aria-label="anchor" href="#arg-universe"></a></dt>
+<dd><p>Optional character vector of background proteins to use for
+enrichment. If missing, defaults to all genes in <code>GO_DATA</code>.</p></dd>
+
+
 <dt id="arg-ont">ont<a class="anchor" aria-label="anchor" href="#arg-ont"></a></dt>
 <dd><p>Character string specifying ontology type. One of <code>"BP"</code>, <code>"MF"</code>,
 <code>"CC"</code>, or <code>"ALL"</code>. Default is <code>"ALL"</code>.</p></dd>
@@ -84,11 +89,6 @@ p-values. Default is <code>0.05</code>.</p></dd>
 <dt id="arg-padjustmethod">pAdjustMethod<a class="anchor" aria-label="anchor" href="#arg-padjustmethod"></a></dt>
 <dd><p>Method for multiple testing correction.
 Default is <code>"BH"</code>. See <code><a href="https://rdrr.io/r/stats/p.adjust.html" class="external-link">p.adjust()</a></code> for available options.</p></dd>
-
-
-<dt id="arg-universe">universe<a class="anchor" aria-label="anchor" href="#arg-universe"></a></dt>
-<dd><p>Optional character vector of background proteins to use for
-enrichment. If missing, defaults to all genes in <code>GO_DATA</code>.</p></dd>
 
 
 <dt id="arg-qvaluecutoff">qvalueCutoff<a class="anchor" aria-label="anchor" href="#arg-qvaluecutoff"></a></dt>
@@ -136,7 +136,55 @@ and <code>get_enriched()</code> to filter and format results.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## Generate a synthetic GO_DATA object</span></span></span>
+<span class="r-in"><span><span class="va">goids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"GO:00"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">20</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">terms</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"Term"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">20</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">go2name</span> <span class="op">&lt;-</span> <span class="va">terms</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">go2name</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">goids</span></span></span>
+<span class="r-in"><span><span class="va">go2ont</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"BP"</span>, <span class="st">"MF"</span>, <span class="st">"CC"</span>, <span class="st">"BP"</span><span class="op">)</span>, <span class="fl">10</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">go2ont</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">goids</span></span></span>
+<span class="r-in"><span><span class="va">prots</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"P"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2000</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">PATHID2EXTID</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">go2name</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="va">prots</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">20</span><span class="op">:</span><span class="fl">50</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">long</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>go <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">PATHID2EXTID</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/lengths.html" class="external-link">lengths</a></span><span class="op">(</span><span class="va">PATHID2EXTID</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                   prots <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">PATHID2EXTID</span>, use.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">GO_DATA</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/environment.html" class="external-link">new.env</a></span><span class="op">(</span>parent <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/environment.html" class="external-link">emptyenv</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">GO_DATA</span><span class="op">$</span><span class="va">PATHID2EXTID</span> <span class="op">&lt;-</span> <span class="va">PATHID2EXTID</span></span></span>
+<span class="r-in"><span><span class="va">GO_DATA</span><span class="op">$</span><span class="va">EXTID2PATHID</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span><span class="va">long</span><span class="op">$</span><span class="va">go</span>, <span class="va">long</span><span class="op">$</span><span class="va">prots</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">GO_DATA</span><span class="op">$</span><span class="va">PATHID2NAME</span> <span class="op">&lt;-</span> <span class="va">go2name</span></span></span>
+<span class="r-in"><span><span class="va">GO_DATA</span><span class="op">$</span><span class="va">GO2ONT</span> <span class="op">&lt;-</span> <span class="va">go2ont</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## Lets say we detected 1500 proteins out of 2000, let that be background.</span></span></span>
+<span class="r-in"><span><span class="va">universe</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="va">prots</span>, <span class="fl">1500</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## Lets generate a module with first term and random proteins, first term</span></span></span>
+<span class="r-in"><span><span class="co">## should be enriched.</span></span></span>
+<span class="r-in"><span><span class="va">module_prots</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">GO_DATA</span><span class="op">$</span><span class="va">PATHID2EXTID</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="va">universe</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">enrichGOlight</span><span class="op">(</span><span class="va">module_prots</span>, <span class="va">GO_DATA</span>, <span class="va">universe</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span> <span class="co">## Prints enrichment results, only first term enriched.</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> #</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # over-representation test</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> #</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> #...@organism 	 UNKNOWN </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> #...@ontology 	 UNKNOWN </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> #...@gene 	 chr [1:59] "P463" "P179" "P526" "P195" "P938" "P1842" "P1142" "P1323" ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> #...pvalues adjusted by 'BH' with cutoff &lt; 0.05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> #...1 enriched terms found</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 'data.frame':	1 obs. of  9 variables:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ ID         : chr "GO:001"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ Description: chr "Term1"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ GeneRatio  : chr "40/52"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ BgRatio    : chr "40/241"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ pvalue     : num 2.72e-35</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ p.adjust   : num 1.36e-34</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ qvalue     : num 1.15e-34</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ geneID     : chr "P463/P179/P526/P195/P1842/P1142/P1323/P1253/P1038/P1398/P665/P602/P1627/P1792/P709/P1011/P953/P348/P1017/P1673/"| __truncated__</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ Count      : int 40</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> #...Citation</span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
