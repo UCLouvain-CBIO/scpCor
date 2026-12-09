@@ -18,12 +18,15 @@ analysis. Every script starts with `roxygen2::roxygenise()` followed by
 
 ```r
 install.packages("BiocManager")
-pkgs = c("roxygen2", "QFeatures", "scp", "scpdata",
+pkgs = c("roxygen2", "QFeatures", "scp", "scpdata", "data.table", "tibble",
     "ggplot2", "ggpubr", "rsvg", "scater", "patchwork", "RColorBrewer",
     "tidyverse", "reshape2", "Hmisc", "BiocParallel", "enrichit", "qvalue",
     "sgdGMF", "fullRankMatrix", "omicsGMF", "DelayedArray", "DOSE",
     "affy", "impute", "dynamicTreeCut", "fastICA", "flashClust", "FlowSOM",
-    "ica", "kohonen", "pcaMethods", "WGCNA", "NCutYX", "SNFtool")
+    "ica", "kohonen", "pcaMethods", "WGCNA", "NCutYX", "SNFtool", "clusterSim", 
+    "SingleCellExperiment", "mclust", "purrr", "scales", "GO.db", "igraph", 
+    "org.Hs.eg.db", "org.Mm.eg.db", "RSpectra", "BiocSingular", "clValid", 
+    "magrittr")
 BiocManager::install(pkgs)
 ```
 

@@ -9,7 +9,7 @@ library("scp")
 library("scpdata")
 library("ggplot2")
 ## BiocManager::install("CambridgeCentreForProteomics/camprotR")
-library("camprotR")
+# library("camprotR")
 
 ## data
 dataDir <- "data/scplainer/"

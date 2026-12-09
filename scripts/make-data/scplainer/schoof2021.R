@@ -10,8 +10,8 @@ library("scp")
 library("scpdata")
 library("ggplot2")
 library("patchwork")
-library("ensembldb")
-library("EnsDb.Hsapiens.v86")
+# library("ensembldb")
+# library("EnsDb.Hsapiens.v86")
 library("dplyr")
 
 ## data

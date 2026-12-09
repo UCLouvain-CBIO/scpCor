@@ -11,8 +11,8 @@ library("scpdata")
 library("ggplot2")
 library("patchwork")
 library("dplyr")
-library("ensembldb")
-library("AnnotationHub")
+# library("ensembldb")
+# library("AnnotationHub")
 
 ## data
 dataDir <- "data/scplainer/"
