@@ -36,8 +36,8 @@ BiocManager::install(pkgs)
 ### Data archive
 
 The `data/` folder is provided separately as a [Zenodo
-archive](https://UCLouvain-CBIO.github.io/scpCor/). All data listed
-below already pre-computed.
+archive](https://zenodo.org/records/25014154). All data listed below
+already pre-computed.
 
 ### Data Pre-processing
 
