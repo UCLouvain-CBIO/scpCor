@@ -53,7 +53,7 @@
 <blockquote>
 <p>Protein Module Detection Analysis in Single-Cell Proteomics (2026), Enes Sefa Ayar and Laurent Gatto</p>
 </blockquote>
-<p>It is structured as an R package to maintain clear documentation for the analysis. Every script starts with <code>roxygen2::roxygenise()</code> followed by <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library(scpCor)</a></code>, so the functions in <code>R/</code> loaded before running scripts.</p>
+<p>It is structured as an R package to maintain clear documentation for the analysis. Every script starts with <code><a href="https://roxygen2.r-lib.org/reference/roxygenize.html" class="external-link">roxygen2::roxygenise()</a></code> followed by <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library(scpCor)</a></code>, so the functions in <code>R/</code> loaded before running scripts.</p>
 </div>
 <div class="section level2">
 <h2 id="reproducing-the-full-analysis">Reproducing the Full Analysis<a class="anchor" aria-label="anchor" href="#reproducing-the-full-analysis"></a>
@@ -63,13 +63,16 @@
 </h3>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"BiocManager"</span><span class="op">)</span></span>
-<span><span class="va">pkgs</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"roxygen2"</span>, <span class="st">"QFeatures"</span>, <span class="st">"scp"</span>, <span class="st">"scpdata"</span>,</span>
+<span><span class="va">pkgs</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"roxygen2"</span>, <span class="st">"QFeatures"</span>, <span class="st">"scp"</span>, <span class="st">"scpdata"</span>, <span class="st">"data.table"</span>, <span class="st">"tibble"</span>,</span>
 <span>    <span class="st">"ggplot2"</span>, <span class="st">"ggpubr"</span>, <span class="st">"rsvg"</span>, <span class="st">"scater"</span>, <span class="st">"patchwork"</span>, <span class="st">"RColorBrewer"</span>,</span>
 <span>    <span class="st">"tidyverse"</span>, <span class="st">"reshape2"</span>, <span class="st">"Hmisc"</span>, <span class="st">"BiocParallel"</span>, <span class="st">"enrichit"</span>, <span class="st">"qvalue"</span>,</span>
 <span>    <span class="st">"sgdGMF"</span>, <span class="st">"fullRankMatrix"</span>, <span class="st">"omicsGMF"</span>, <span class="st">"DelayedArray"</span>, <span class="st">"DOSE"</span>,</span>
 <span>    <span class="st">"affy"</span>, <span class="st">"impute"</span>, <span class="st">"dynamicTreeCut"</span>, <span class="st">"fastICA"</span>, <span class="st">"flashClust"</span>, <span class="st">"FlowSOM"</span>,</span>
-<span>    <span class="st">"ica"</span>, <span class="st">"kohonen"</span>, <span class="st">"pcaMethods"</span>, <span class="st">"WGCNA"</span>, <span class="st">"NCutYX"</span>, <span class="st">"SNFtool"</span><span class="op">)</span></span>
-<span><span class="fu">BiocManager</span><span class="fu">::</span><span class="fu">install</span><span class="op">(</span><span class="va">pkgs</span><span class="op">)</span></span></code></pre></div>
+<span>    <span class="st">"ica"</span>, <span class="st">"kohonen"</span>, <span class="st">"pcaMethods"</span>, <span class="st">"WGCNA"</span>, <span class="st">"NCutYX"</span>, <span class="st">"SNFtool"</span>, <span class="st">"clusterSim"</span>, </span>
+<span>    <span class="st">"SingleCellExperiment"</span>, <span class="st">"mclust"</span>, <span class="st">"purrr"</span>, <span class="st">"scales"</span>, <span class="st">"GO.db"</span>, <span class="st">"igraph"</span>, </span>
+<span>    <span class="st">"org.Hs.eg.db"</span>, <span class="st">"org.Mm.eg.db"</span>, <span class="st">"RSpectra"</span>, <span class="st">"BiocSingular"</span>, <span class="st">"clValid"</span>, </span>
+<span>    <span class="st">"magrittr"</span><span class="op">)</span></span>
+<span><span class="fu">BiocManager</span><span class="fu">::</span><span class="fu"><a href="https://bioconductor.github.io/BiocManager/reference/install.html" class="external-link">install</a></span><span class="op">(</span><span class="va">pkgs</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="data-archive">Data archive<a class="anchor" aria-label="anchor" href="#data-archive"></a>

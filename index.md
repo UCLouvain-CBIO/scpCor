@@ -9,9 +9,10 @@ The repository contains scripts to reproduce the results of the
 > Enes Sefa Ayar and Laurent Gatto
 
 It is structured as an R package to maintain clear documentation for the
-analysis. Every script starts with `roxygen2::roxygenise()` followed by
-[`library(scpCor)`](https://rdrr.io/r/base/library.html), so the
-functions in `R/` loaded before running scripts.
+analysis. Every script starts with
+[`roxygen2::roxygenise()`](https://roxygen2.r-lib.org/reference/roxygenize.html)
+followed by [`library(scpCor)`](https://rdrr.io/r/base/library.html), so
+the functions in `R/` loaded before running scripts.
 
 ## Reproducing the Full Analysis
 
@@ -20,12 +21,15 @@ functions in `R/` loaded before running scripts.
 ``` r
 
 install.packages("BiocManager")
-pkgs = c("roxygen2", "QFeatures", "scp", "scpdata",
+pkgs = c("roxygen2", "QFeatures", "scp", "scpdata", "data.table", "tibble",
     "ggplot2", "ggpubr", "rsvg", "scater", "patchwork", "RColorBrewer",
     "tidyverse", "reshape2", "Hmisc", "BiocParallel", "enrichit", "qvalue",
     "sgdGMF", "fullRankMatrix", "omicsGMF", "DelayedArray", "DOSE",
     "affy", "impute", "dynamicTreeCut", "fastICA", "flashClust", "FlowSOM",
-    "ica", "kohonen", "pcaMethods", "WGCNA", "NCutYX", "SNFtool")
+    "ica", "kohonen", "pcaMethods", "WGCNA", "NCutYX", "SNFtool", "clusterSim", 
+    "SingleCellExperiment", "mclust", "purrr", "scales", "GO.db", "igraph", 
+    "org.Hs.eg.db", "org.Mm.eg.db", "RSpectra", "BiocSingular", "clValid", 
+    "magrittr")
 BiocManager::install(pkgs)
 ```
 
