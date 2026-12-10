@@ -16,7 +16,8 @@ It is structured as an R package to maintain clear documentation for the
 analysis. Every script starts with
 [`roxygen2::roxygenise()`](https://roxygen2.r-lib.org/reference/roxygenize.html)
 followed by [`library(scpCor)`](https://rdrr.io/r/base/library.html), so
-the functions in `R/` loaded before running scripts.
+that the package functions (defined in `R/`) are loaded before running
+scripts.
 
 ## Reproducing the Full Analysis
 
@@ -45,8 +46,13 @@ BiocManager::install(pkgs)
 ### Data archive
 
 The `data/` folder is provided separately as a [Zenodo
-archive](https://zenodo.org/records/25014154). All data listed below
-already pre-computed.
+archive](https://zenodo.org/records/25014154).
+
+> Ayar, E. S., & Gatto, L. (2026). Protein Module Detection Analysis in
+> Single-Cell Proteomics. Zenodo.
+> <https://doi.org/10.5281/zenodo.25014154>
+
+All data listed below are already pre-computed.
 
 ### Data Pre-processing
 
@@ -66,7 +72,7 @@ calculated correlation matrices.
 ### Detect Protein Modules
 
 [scripts/detectModules.R](https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/detectModules.R)
-script loop through each dataset (cell type/treatment), pre-processing
+loops through each dataset (cell type/treatment), pre-processing
 strategy, module detection method, and parameter. It generates module
 sets together with enrichment of modules across KEGG Pathways and GO
 Annotations. All module sets and enrichment results are stored in
@@ -75,7 +81,7 @@ Annotations. All module sets and enrichment results are stored in
 ### Generate Random Module Sets
 
 [scripts/generateRandom.R](https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/generateRandom.R)
-generate 200 matching random module sets for each module set in the
+generates 200 matching random module sets for each module set in the
 previous step. Here “matching”” refers to comparable number of
 annotation per protein in random modules. For example, a module with
 proteins that having high number of annotations, have a matching random
@@ -106,7 +112,7 @@ a dataframe in `data/benchmark/<annotation_database_name>.rds` (see the
 filter and rank module sets by BHI and z-score. Results stored in
 `data/all_benchmark.rds` (see the ‘Data archive’ section above).
 
-### Make Figures
+### Reproduce Figures
 
 To plot:
 

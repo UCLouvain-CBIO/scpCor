@@ -56,7 +56,7 @@
 <blockquote>
 <p>Protein Module Detection Analysis in Single-Cell Proteomics (2026), Enes Sefa Ayar and Laurent Gatto</p>
 </blockquote>
-<p>It is structured as an R package to maintain clear documentation for the analysis. Every script starts with <code><a href="https://roxygen2.r-lib.org/reference/roxygenize.html" class="external-link">roxygen2::roxygenise()</a></code> followed by <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library(scpCor)</a></code>, so the functions in <code>R/</code> loaded before running scripts.</p>
+<p>It is structured as an R package to maintain clear documentation for the analysis. Every script starts with <code><a href="https://roxygen2.r-lib.org/reference/roxygenize.html" class="external-link">roxygen2::roxygenise()</a></code> followed by <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library(scpCor)</a></code>, so that the package functions (defined in <code>R/</code>) are loaded before running scripts.</p>
 </div>
 <div class="section level2">
 <h2 id="reproducing-the-full-analysis">Reproducing the Full Analysis<a class="anchor" aria-label="anchor" href="#reproducing-the-full-analysis"></a>
@@ -83,7 +83,11 @@
 <div class="section level3">
 <h3 id="data-archive">Data archive<a class="anchor" aria-label="anchor" href="#data-archive"></a>
 </h3>
-<p>The <code>data/</code> folder is provided separately as a <a href="https://zenodo.org/records/25014154" class="external-link">Zenodo archive</a>. All data listed below already pre-computed.</p>
+<p>The <code>data/</code> folder is provided separately as a <a href="https://zenodo.org/records/25014154" class="external-link">Zenodo archive</a>.</p>
+<blockquote>
+<p>Ayar, E. S., &amp; Gatto, L. (2026). Protein Module Detection Analysis in Single-Cell Proteomics. Zenodo. <a href="https://doi.org/10.5281/zenodo.25014154" class="external-link uri">https://doi.org/10.5281/zenodo.25014154</a></p>
+</blockquote>
+<p>All data listed below are already pre-computed.</p>
 </div>
 <div class="section level3">
 <h3 id="data-pre-processing">Data Pre-processing<a class="anchor" aria-label="anchor" href="#data-pre-processing"></a>
@@ -100,12 +104,12 @@
 <div class="section level3">
 <h3 id="detect-protein-modules">Detect Protein Modules<a class="anchor" aria-label="anchor" href="#detect-protein-modules"></a>
 </h3>
-<p><a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/detectModules.R" class="external-link">scripts/detectModules.R</a> script loop through each dataset (cell type/treatment), pre-processing strategy, module detection method, and parameter. It generates module sets together with enrichment of modules across KEGG Pathways and GO Annotations. All module sets and enrichment results are stored in <code>data/modules/</code> as lists (see the ‘Data archive’ section above).</p>
+<p><a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/detectModules.R" class="external-link">scripts/detectModules.R</a> loops through each dataset (cell type/treatment), pre-processing strategy, module detection method, and parameter. It generates module sets together with enrichment of modules across KEGG Pathways and GO Annotations. All module sets and enrichment results are stored in <code>data/modules/</code> as lists (see the ‘Data archive’ section above).</p>
 </div>
 <div class="section level3">
 <h3 id="generate-random-module-sets">Generate Random Module Sets<a class="anchor" aria-label="anchor" href="#generate-random-module-sets"></a>
 </h3>
-<p><a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/generateRandom.R" class="external-link">scripts/generateRandom.R</a> generate 200 matching random module sets for each module set in the previous step. Here “matching”” refers to comparable number of annotation per protein in random modules. For example, a module with proteins that having high number of annotations, have a matching random module with proteins that having high number of annotations. Random modules are stored in <code>data/modules/random_&lt;annotation_database_name&gt;/</code>, numbers at the end indicate maximum term/pathway size to filter out broad terms.</p>
+<p><a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/generateRandom.R" class="external-link">scripts/generateRandom.R</a> generates 200 matching random module sets for each module set in the previous step. Here “matching”” refers to comparable number of annotation per protein in random modules. For example, a module with proteins that having high number of annotations, have a matching random module with proteins that having high number of annotations. Random modules are stored in <code>data/modules/random_&lt;annotation_database_name&gt;/</code>, numbers at the end indicate maximum term/pathway size to filter out broad terms.</p>
 </div>
 <div class="section level3">
 <h3 id="calculate-jaccard-index-for-module-set-inconsistency">Calculate Jaccard Index for Module Set Inconsistency<a class="anchor" aria-label="anchor" href="#calculate-jaccard-index-for-module-set-inconsistency"></a>
@@ -123,7 +127,7 @@
 <p><a href="https://github.com/UCLouvain-CBIO/scpCor/blob/main/scripts/rankModules.R" class="external-link">scripts/rankModules.R</a> filter and rank module sets by BHI and z-score. Results stored in <code>data/all_benchmark.rds</code> (see the ‘Data archive’ section above).</p>
 </div>
 <div class="section level3">
-<h3 id="make-figures">Make Figures<a class="anchor" aria-label="anchor" href="#make-figures"></a>
+<h3 id="reproduce-figures">Reproduce Figures<a class="anchor" aria-label="anchor" href="#reproduce-figures"></a>
 </h3>
 <p>To plot:</p>
 <ul>
