@@ -1,5 +1,9 @@
 # Evaluation of Protein Module Detection in Single Cell Proteomics
 
+![Abstract Figure](figures/abstract_figure.jpeg)
+
+Abstract Figure
+
 ## Overview
 
 The repository contains scripts to reproduce the results of the
